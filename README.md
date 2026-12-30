@@ -8,6 +8,7 @@ Interactive revision site for the Human-Computer Interaction module (L3 ISIL).
 - **Games:** sorting boards, a memory walk for the 8 criteria of Bastien and Scapin, confusing pairs, quizzes
 - **Memory cards** that come back at spaced intervals
 - **TDs:** all six, with the teacher's solutions, uncovered step by step
+- **Solutions:** each question with its answer beside it, also as PDF
 - **Mock exams:** eight types, each marked out of 20
 
 Progress is saved in your browser only.
