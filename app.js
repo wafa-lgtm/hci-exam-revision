@@ -37,7 +37,7 @@ const bar=p=>`<div class="bar" role="img" aria-label="${p}% done"><i style="widt
 let TD=null;const EXTRA={};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function unlock(code){
-  const D=await (await fetch('locked.json')).json();let raw;
+  const D=await (await fetch('locked.json',{cache:'no-cache'})).json();let raw;
   if(code){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.replace(/\s/g,'').toUpperCase()),'PBKDF2',false,['deriveBits']);
     raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:un(D.salt),iterations:D.iter,hash:'SHA-256'},m,256))}
   else{const s=localStorage.getItem('hci-key');if(!s)return false;raw=un(s)}
