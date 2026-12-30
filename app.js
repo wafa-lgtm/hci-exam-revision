@@ -33,24 +33,15 @@ const ALL=[...qz,...cr,...ph,...me,...pr];
 const pct=list=>Math.round(list.filter(x=>S.ok[x.k]).length/list.length*100);
 const bar=p=>`<div class="bar" role="img" aria-label="${p}% done"><i style="width:${p}%"></i></div>`;
 
-/* ---------- the TDs and their solutions: encrypted, opened with the code given in class ---------- */
-let TD=null;const EXTRA={};
-const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function unlock(code){
-  const D=await (await fetch('locked.json',{cache:'no-cache'})).json();let raw;
-  if(code){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.replace(/\s/g,'').toUpperCase()),'PBKDF2',false,['deriveBits']);
-    raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:un(D.salt),iterations:D.iter,hash:'SHA-256'},m,256))}
-  else{const s=localStorage.getItem('hci-key');if(!s)return false;raw=un(s)}
-  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-  const x=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(D.iv)},key,un(D.data))));
-  TD=x.td;
+/* ---------- practice made from the TDs ---------- */
+const EXTRA={};
+function addTD(x){
   const c5=x.DESIGN.map(([q,a,v,w,src])=>({k:hid('c'+q),g:'crit',q,o:[a,...NEAR[a]],w:`<b>${v==='V'?'Violated':'Respected'}.</b> ${w}`,src,v}));
   const s1=sortq(x.PROB,'prob',PROBLEM_TYPES,a=>`Problem type: <b>${a}</b>.`),s3=sortq(x.PHASE,'phase',Object.keys(PH),a=>PH[a]),m3=sortq(x.METHOD,'method',Object.keys(ME),a=>ME[a]);
   const V2=Object.values(V),s2=x.SCREENS.flatMap((s,i)=>x.CONCEPTS.map((c,j)=>({k:hid('s'+i+c),g:'td2',img:`screen${i+1}.webp`,q:`${s.n}: is <b>${c}</b> respected?`,o:[V[s.v[j]],...V2.filter(z=>z!==V[s.v[j]])],keep:1,w:s.w[j],src:'TD2'})));
   Object.assign(EXTRA,{td1:['TD1: which problem type?',s1,'The problems of the two TD1 screens.'],td2:['TD2: respected or not?',s2,'44 verdicts: 4 screens, 11 concepts.'],td3:['TD3: phases and methods',[...s3,...m3],'The activities and findings of TD3.'],td51:['TD5.1: which criterion?',c5,'The 15 decisions and the form.']});
   Object.assign(DR,EXTRA);ALL.push(...Object.values(EXTRA).flatMap(d=>d[1]));
-  try{localStorage.setItem('hci-key',btoa(String.fromCharCode(...raw)))}catch(e){}
-  return true}
+}
 
 /* quiz player; "sure?" before the correction: a confident mistake is remembered best */
 function play(title,list,back){
@@ -170,11 +161,8 @@ cards(){const fresh=()=>DECK.filter(c=>!S.box[c.id]);
     $('#c').onclick=()=>{M.innerHTML=`<div class="row"><button id="x">Stop</button><span class="mut">${esc(c.f)}</span></div><div class="flip back" id="c">${c.b}</div><div class="row"><button data-r="0">I forgot</button><button data-r="1">Almost</button><button class="go" data-r="2">I had it</button></div>`;$('#x').onclick=home;$$('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;rate(c,r);q.shift();if(!r)q.splice(Math.min(3,q.length),0,c);f()});$('[data-r="2"]').focus()};top()};f()};
   home()},
 td(){
-  if(TD){M.innerHTML=`<h1>The TDs</h1><p>One exercise at a time. Write something first, even a bad answer, then uncover the solution line by line.</p><div class="grid">${TDS.map(t=>`<a class="card" style="border-color:${L(t[4]).c}" href="#${t[0]}"><h2 style="margin:0">${t[1]}</h2><h3>${t[2]}</h3><p>${t[3]}</p><small>${t[0]==='td52'?'Suggested answers: the teacher gave no solution':'With the teacher\'s solutions'}</small></a>`).join('')}</div><h2>Train on the same exercises</h2><div class="grid">${Object.entries(EXTRA).map(([k,d])=>`<a class="card" href="#drill-${k}"><h3>${d[0]}</h3><p>${d[2]}</p>${bar(pct(d[1]))}</a>`).join('')}</div><p class="mut" style="margin-top:24px"><button id="lk">Lock again on this device</button></p>`;
-    $('#lk').onclick=()=>{try{localStorage.removeItem('hci-key')}catch(e){}location.hash='td';location.reload()};return}
-  M.innerHTML=`<h1>The TDs</h1><p>The TDs and the teacher's solutions open with the code given in class. You type it once: this browser remembers it.</p><form id="uf" class="card" style="max-width:520px"><label for="cd"><b>Code</b></label><input type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="go">Open the TDs</button><p id="um" aria-live="polite"></p></form><h2>No code?</h2><p>The exercises are on the teacher's site. Train first with the game beside each one.</p><div class="grid">${TDS.map((t,i)=>`<section class="card" style="border-color:${L(t[4]).c}"><h3>${t[1]}: ${t[2]}</h3><div class="row"><a class="btn" href="${BASE}Tutos/HCI/${t[5]}.html">Exercises</a><a class="btn" href="#${['drill-prob','sort-0','drill-phase','sort-7','drill-crit','sort-11'][i]}">Train</a></div></section>`).join('')}</div>`;
-  $('#uf').onsubmit=async e=>{e.preventDefault();const v=$('#cd').value;if(!v.trim())return;$('#um').textContent='Opening…';try{await unlock(v);route()}catch(x){$('#um').textContent=x.name==='OperationError'?'This code does not work. Check each letter.':'The TDs could not be loaded. Check your connection and try again.'}}},
-tdp(t){M.innerHTML=`<p><a href="#td">← All TDs</a> · <a href="#${t[4]}">Its floor</a></p><h1>${t[1]}: ${t[2]}</h1>${t[0]==='td52'?'<div class="bx tip">The teacher\'s page has no solution for this TD. The answers here are suggestions: compare them with your class notes.</div>':''}<iframe id="f" title="${t[1]} exercises and solutions"></iframe>`;$('#f').srcdoc=TD[t[0]]},
+  M.innerHTML=`<h1>The TDs</h1><p>One exercise at a time. Write something first, even a bad answer, then uncover the solution line by line.</p><div class="grid">${TDS.map(t=>`<a class="card" style="border-color:${L(t[4]).c}" href="#${t[0]}"><h2 style="margin:0">${t[1]}</h2><h3>${t[2]}</h3><p>${t[3]}</p><small>${t[0]==='td52'?'Suggested answers: the teacher gave no solution':'With the teacher\'s solutions'}</small></a>`).join('')}</div><h2>Train on the same exercises</h2><div class="grid">${Object.entries(EXTRA).map(([k,d])=>`<a class="card" href="#drill-${k}"><h3>${d[0]}</h3><p>${d[2]}</p>${bar(pct(d[1]))}</a>`).join('')}</div>`},
+tdp(t){M.innerHTML=`<p><a href="#td">← All TDs</a> · <a href="#${t[4]}">Its floor</a></p><h1>${t[1]}: ${t[2]}</h1>${t[0]==='td52'?'<div class="bx tip">The teacher\'s page has no solution for this TD. The answers here are suggestions: compare them with your class notes.</div>':''}<iframe id="f" src="${t[0]}.html" title="${t[1]} exercises and solutions"></iframe>`},
 sheet(){M.innerHTML=`<h1>The night before</h1><p>Walk through the house once. Say each hidden sentence, tap to check, then sleep: sleep is part of the revision.</p>
   <h2>The numbers</h2>${tbl([['Number','What'],...NUMBERS.map(n=>[hide(n[0]),n[1]])])}
   <h2>The formulas</h2>${tbl([['Name','Formula'],...[['Hick','T = b · log₂(n + 1)'],['Fitts','T = a + b · log₂(2D / W)'],['SUS','(sum of odd − 1, and of 5 − even) × 2.5'],['Nielsen','1 − (1 − L)ⁿ, L = 31%'],['Contrast','(L1 + 0.05) / (L2 + 0.05)']].map(x=>[x[0],hide(x[1])])])}
@@ -262,10 +250,11 @@ function route(){clearInterval(tick);
   else if(ro){const l=L(ro[1]);sortGame(null,['Which room was it?',l.id,Object.fromEntries(FLOORS[l.id].rooms.map(r=>[r[0],r[2].map(i=>l.ls[i].t)]))],l.id)}
   else if(h.startsWith('quiz-')){const g=h.slice(5),l=L(g);if(g==='mix')play('Mix',mix(ALL).slice(0,20),'games');else if(l)play('Floor '+l.n,mix(qz.filter(q=>q.g===g)),g);else play('My mistakes',mix(ALL.filter(x=>S.bad[x.k])),'games')}
   else if(h.startsWith('drill-')&&DR[h.slice(6)]){const d=DR[h.slice(6)];play(d[0],mix(d[1]),'games')}
-  else if(td)TD?P.tdp(td):P.td();else if(le)P.floor(le);else if(P[h]&&!['floor','tdp'].includes(h))P[h]();else P.home();
+  else if(td)P.tdp(td);else if(le)P.floor(le);else if(P[h]&&!['floor','tdp'].includes(h))P[h]();else P.home();
   const on=td?'td':/^l[1-6]/.test(h)||/^rooms/.test(h)?'home':/^(quiz|drill|sort|walk|pairs)/.test(h)?'games':h;
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.hash.slice(1)===on));top()}
 addEventListener('hashchange',route);
 addEventListener('message',e=>{const f=$('#f');if(f&&e.source===f.contentWindow&&e.data){if(+e.data.tdh)f.style.height=+e.data.tdh+'px';if(e.data.top)f.scrollIntoView()}});
-unlock().catch(()=>false).then(route);
+addTD(TDQ);
+route();
 }

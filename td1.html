@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TD 1</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600&display=swap"><style>
+@page { size: A4; margin: 10mm 12mm 12mm 12mm; }
+:root{ --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --main:#7a2f4a; --soft:#e8f0fe;
+       --ok:#15803d; --okbg:#dcfce7; --ko:#b91c1c; --kobg:#fee2e2; --part:#a16207; --partbg:#fef3c7; }
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45;
+     font-size:14px;margin:0 auto;padding:16px;max-width:900px}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,#7a2f4a,#7a2f4a);color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.hdr img{max-height:60px;width:auto;background:#fff;border-radius:50%;padding:3px}
+.hdr .l{font-size:11px;line-height:1.35}.hdr .r{font-size:11px;line-height:1.35;text-align:right}
+.header-table{width:100%;border-collapse:collapse;border-bottom:2px double var(--main);margin-bottom:12px}
+.header-table td{vertical-align:middle;padding:0 0 6px 0}
+.header-left{width:38%;font-size:11px;line-height:1.3}
+.header-center{width:24%;text-align:center}
+.header-center img{max-height:55px;width:auto}
+.header-right{width:38%;text-align:right;font-size:11px;line-height:1.3}
+.title-block{text-align:center;background:var(--soft);border:1.5px solid var(--main);border-radius:8px;padding:10px;margin-bottom:14px}
+.title-block h1{margin:0;font-size:19px;color:var(--main);text-transform:uppercase}
+.title-block h2{margin:3px 0 0;font-size:13px;color:#4b5563;font-weight:600}
+.card{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;padding:12px 14px}
+.card h2{margin:0 0 8px;font-size:16px;color:var(--main);border-bottom:1px solid var(--line);padding-bottom:4px}
+.card h3{margin:12px 0 4px;font-size:14px;color:#111827}
+ul,ol{margin:4px 0;padding-left:22px} li{margin:3px 0}
+.tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:3px}
+.objectives{background:#f3f7ff;border-left:4px solid var(--main)}
+.q{background:#f3f4f6;border-left:3px solid var(--main);padding:8px 10px;margin:8px 0;border-radius:0 6px 6px 0}
+.q b.n{color:var(--main)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#f9fafb;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.t th{background:var(--soft);color:var(--main)}
+details{margin:6px 0}
+details>summary{cursor:pointer;font-weight:700;color:var(--main);padding:5px 10px;background:var(--soft);border-radius:6px;list-style:none}
+details>summary::before{content:"\25B6\00A0";font-size:11px}
+details[open]>summary::before{content:"\25BC\00A0"}
+details>.sol{border:1px solid #bfd4fb;border-top:none;padding:8px 12px;border-radius:0 0 6px 6px;background:#fcfcff}
+.ans{color:#166534;font-weight:600}
+.toolbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.toolbar button{font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--main);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.toolbar button.alt{background:#fff;color:var(--main);border:1.5px solid var(--main)}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-top:4px;white-space:nowrap}
+.b-ko{background:var(--kobg);color:var(--ko)} .b-ok{background:var(--okbg);color:var(--ok)} .b-part{background:var(--partbg);color:var(--part)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+.cap{font-size:12px;color:var(--muted);margin:3px 0 8px}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9;overflow:auto;cursor:zoom-out;padding:12px}
+#lb img{display:block;margin:0 auto;max-width:none;width:min(2200px,200vw)}
+.locked{border:1.5px dashed #bfd4fb;background:#f3f7ff;color:var(--main);font-weight:700;padding:7px 12px;border-radius:6px;margin:6px 0}
+.unlock{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unlock input{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid var(--main);border-radius:6px;min-width:240px}
+#msg{font-size:12px;font-weight:600;color:var(--ko)}
+.num{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--main);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+.annot{position:relative;margin:6px 0 4px}
+.annot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.bx{position:absolute;border:2px solid hsl(var(--h) 85% 42%);background:hsl(var(--h) 85% 50% / .14);border-radius:3px;pointer-events:none}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:hsl(var(--h) 85% 38%);color:#fff;font:700 11px Arial,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0 8px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;background:hsl(var(--h) 85% 38%);color:#fff;font:700 10px/16px Arial,sans-serif;text-align:center;font-style:normal;margin-right:4px}
+.footer{text-align:center;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
+@media (max-width:640px){.hdr{grid-template-columns:1fr;text-align:center}.hdr .r{text-align:center}.grid-2{grid-template-columns:1fr}.header-table td{display:block;width:100%!important;text-align:center!important}}
+@media print{
+  body{font-size:11px;padding:0;max-width:none}
+  .toolbar,#lb{display:none!important}
+  .card{page-break-inside:avoid}
+  .screen{page-break-before:always}
+  table.t tr{page-break-inside:avoid}
+  .shot{cursor:default}
+}
+
+.win{width:100%;max-width:640px;margin:10px auto;border:2px solid #333;border-radius:6px;background:#f0f0f0;font-family:Tahoma,Arial,sans-serif;font-size:12px;position:relative;user-select:none;-webkit-user-select:none}
+.win .bar{background:#0078d7;color:#fff;padding:4px 8px;font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.win .body{padding:12px 16px 12px 30px;background:#fff;display:flex;flex-direction:column;gap:9px}
+.win .rowx{position:relative}
+.win .lab{font-size:11px}
+.win .f{border:1px solid #cfcfcf;height:22px;font-size:11px;padding:2px 6px;color:#666;background:#fff;margin-top:2px}
+.win .btn{font-size:12px;font-weight:700;border:0;border-radius:3px;padding:6px 14px;color:#fff;background:#2e9d46;font-family:inherit}
+.win .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mk{position:absolute;left:-26px;top:-2px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#d61f1f;color:#fff;font:700 11px Arial,sans-serif;box-shadow:0 0 0 2px #fff}
+.mk.b{background:#7a2f4a}
+.cap2{text-align:center;font-size:11px;color:#6b7280;margin:-4px 0 6px}
+.nav{display:flex;gap:14px;font-weight:700;font-size:12px;color:#7a2f4a}
+.promo{background:#ffe600;color:#c00;font-weight:800;text-align:center;padding:5px;border:2px dashed #c00;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.promo{animation:none}}
+@media print{.promo{animation:none}}
+.sel{border:1px solid #999;background:#fff;height:68px;overflow:hidden;position:relative;font-size:11px;padding:2px 6px;line-height:1.35}
+.sel:after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:#e5e5e5;border-left:1px solid #bbb}
+.kc{border:1px solid var(--line);border-left:4px solid var(--main);border-radius:6px;padding:8px 10px;margin:8px 0;break-inside:avoid;background:#fff}
+.kc.good{border-left-color:#16a34a}
+.kc h4{margin:0 0 4px;font-size:14px;color:#111827}
+.kl{margin:3px 0;font-size:13px}.kl b{display:inline-block;min-width:92px;color:#374151;vertical-align:top}
+.kex{background:var(--soft);border-radius:6px;padding:6px 10px;margin:5px 0;font-size:13px}
+.kfix{border-left:3px solid #16a34a;padding-left:8px;margin:5px 0;font-size:13px}
+.krisk{background:var(--soft);border-radius:6px;padding:6px 10px;margin-top:6px;font-size:13px}
+.krisk ul,.kl ul{margin:2px 0}
+.ktag{display:inline-block;background:var(--soft);color:var(--main);border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;margin:1px 3px 1px 0}
+.chk{columns:2;column-gap:20px;font-size:13px;margin:6px 0;padding:0;list-style:none}
+.chk li{break-inside:avoid;margin:2px 0}
+@media(max-width:640px){.chk{columns:1}}
+table.t td.blank{height:34px}
+
+:root{color-scheme:light;--ink:#2d2629;--muted:#695e62;--line:#e0d6c9;--main:#7a2f4a;--soft:#f6e8ec}
+body{font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;max-width:none;padding:2px 0 20px;background:#fbf7ef;color:var(--ink);overflow-x:hidden}
+h2,h3,h4{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600}
+.card{display:none;background:#fff;border:2px solid var(--line);padding:24px 26px;border-radius:20px;margin:0}.card.on{display:block}
+.card h2{font-size:28px;line-height:1.2;border:0;margin:0 0 14px;color:var(--ink)}.card h3{font-size:21px;margin-top:26px;color:var(--ink)}
+.objectives{border-left:2px solid var(--line);background:#fff}.part .ic,.meta{display:none}
+.q{background:#fdf0c8;border:0;border-radius:14px;padding:14px 18px;margin:20px 0 10px}
+table.t{font-size:16px;display:block;overflow-x:auto;border:0}table.t th,table.t td{border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-width:92px}table.t th{background:var(--soft);color:var(--ink)}table.t td:first-child,table.t th:first-child{min-width:34px}
+.sol table.t td{min-width:140px}.sol table.t td:first-child{min-width:34px}
+details.sol-d{margin:18px 0 22px}details>summary{font-size:17px;padding:13px 18px;background:var(--main);color:#fff;border-radius:14px;min-height:48px}
+details>.sol{background:#fff;border:2px solid var(--main);border-top:0;border-radius:0 0 14px 14px;padding:16px 18px;overflow-x:auto}
+details.mine>summary{background:#8a5f00}details.mine>.sol{border-color:#8a5f00}
+.badge,.legend,.cap,.ktag,.box{font-size:15px}.kc{border:2px solid var(--line);border-radius:14px;padding:14px 18px}.kc h4{font-size:18px}.kl{font-weight:700}
+.try{background:#f6e8ec;border:0;border-radius:14px}.ta-note{display:none}
+.ta-ans{color:#4a2a63!important;font-size:17px!important}.ta-box label{font-size:15px!important;text-transform:none!important;letter-spacing:0!important;color:#695e62!important}.ta-box .ta-ans{border:2px solid #cfc3b4!important;border-radius:12px!important}
+.hid{background:#ffdf8c!important;cursor:pointer;color:transparent!important}.hid *{visibility:hidden}
+#st{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px}#st button,.nv button{font:700 16px/1.3 "Atkinson Hyperlegible",sans-serif;min-height:46px;border-radius:14px;border:2px solid #7a2f4a;background:transparent;color:#7a2f4a;padding:8px 16px;cursor:pointer;flex:none}#st button.on,.nv .go{background:#7a2f4a;color:#fff}
+.nv{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hint{background:#fdf0c8;border-radius:12px;padding:10px 16px;margin:0 0 12px}.hint button{font:inherit;font-weight:700;color:#7a2f4a;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #7a2f4a!important;outline-offset:2px}.lb{font-size:15px!important;color:#695e62!important}.crit .cc p{font-size:16px!important}#q1zone,#q1zone *{font-size:16px!important;text-transform:none!important;letter-spacing:0!important}.card p{font-size:16.5px!important}img{max-width:100%}@media(max-width:600px){.card{padding:18px 14px}}
+</style></head><body><div class="title-block" hidden></div>
+
+
+
+
+<div class="card objectives">
+<h2>Objectives</h2>
+<p>By the end of this tutorial, you should be able to:</p>
+<ul>
+<li>Explain how <b>UI problems</b> (what users see and touch) harm the <b>UX</b> (effort, errors, frustration).</li>
+<li><b>Classify</b> an interface problem with the 12 problem types, say <b>why it hurts the user</b> and propose a <b>concrete fix</b>.</li>
+<li><b>Audit a complicated interface</b>: find the problems, and recognise the elements that are good.</li>
+<li>Analyse a situation of use with the <b>4-step adaptation method</b>: analyse, decide what to adapt, decide who triggers, check the risks.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Vocabulary · the 12 problem types</h2>
+<p>Use these categories to classify each problem you find.</p>
+<table class="t"><tr><th style="width:26%">Problem type</th><th style="width:30%">Principle</th><th>Example</th></tr>
+<tr><td><b>1. Visibility of system status</b></td><td>The system always tells the user what is happening.</td><td>A student uploads an assignment and nothing changes for 10 seconds, so she clicks three times and submits three copies.</td></tr><tr><td><b>2. Match with the real world (clear language)</b></td><td>Use the user's words, not the developer's.</td><td>A postal app says "Transaction declined: code 05" instead of "Your balance is too low."</td></tr><tr><td><b>3. User control and freedom</b></td><td>Users can go back, cancel and undo.</td><td>A payment wizard has no Back button: a typo on step 2 forces the customer to restart the whole payment.</td></tr><tr><td><b>4. Consistency and standards</b></td><td>The same thing looks and works the same way everywhere.</td><td>A date shown as 12/10 on one screen and "Oct 12" on another: is it 12 October or 10 December?</td></tr><tr><td><b>5. Error prevention</b></td><td>Design so that the error cannot happen, or is caught early.</td><td>Submit stays disabled until the file is attached; "Delete my registration" asks for confirmation.</td></tr><tr><td><b>6. Recognition rather than recall</b></td><td>Show options; do not make users remember them.</td><td>A toolbar of unlabelled icons: the teacher must remember what each one does after a week away.</td></tr><tr><td><b>7. Flexibility and efficiency</b></td><td>Fast paths for experts, simple paths for beginners.</td><td>Searching one module among 212 in an unsorted list, instead of typing "HCI" in a search box.</td></tr><tr><td><b>8. Minimalist design (clutter, distraction)</b></td><td>Every extra element competes with the task.</td><td>A flashing "Special offer!" banner above an exam registration form.</td></tr><tr><td><b>9. Clear error messages and recovery</b></td><td>Say what happened, why and what to do next, in plain words.</td><td>"File too large (max 10 MB). Compress it or choose another file." instead of "Error 500".</td></tr><tr><td><b>10. Help and documentation</b></td><td>Help is short, contextual and searchable.</td><td>A tooltip next to "Student ID" explaining where to find the number, not an 84-page PDF.</td></tr><tr><td><b>11. Accessibility and readability</b></td><td>Everyone can read and tap, in any situation.</td><td>Light grey 9px text is unreadable on a phone in sunlight; red/green-only status is invisible to colour-blind users.</td></tr><tr><td><b>12. Visual hierarchy</b></td><td>The most important action looks the most important.</td><td>On a payment page the big blue button says "Cancel" and "Pay" is plain text: users abandon by mistake.</td></tr></table>
+</div>
+<!-- EXERCISE 1 -->
+<div class="card">
+<h2>Exercise 1 · How the UI affects the UX</h2>
+<h3><span class="num">1a</span> Spot the UI problems (6 problems)</h3>
+<p>The sign-in screen below has six numbered problems. The window is only a picture: you cannot click on it.</p>
+<div aria-label="Sign-in screen with six problems (picture, not clickable)" class="win">
+<div class="bar"><span>Student Portal</span><span>– ▢ ×</span></div>
+<div class="body">
+<div class="rowx"><span class="mk">1</span><div class="lab" style="color:#d4d4d4">E-mail</div><div class="f">amina@univ.dz</div></div>
+<div class="rowx"><div class="lab" style="color:#d4d4d4">Password</div><div class="f">••••••</div></div>
+<div class="rowx"><span class="mk">2</span><a style="font-size:8px;color:#1d4ed8;text-decoration:underline">Forgot password?</a></div>
+<div class="rowx"><span class="mk">3</span><div style="font-size:11px;color:#c00">Password needs 8+ characters, a digit and a symbol</div><div class="note" style="font-size:10px;color:#777;font-style:italic">(this line appears only after clicking the button)</div></div>
+<div class="rowx"><span class="mk">4</span><div class="acts"><button class="btn" style="background:#8f8f8f" tabindex="-1" type="button">Go</button></div></div>
+<div class="rowx"><span class="mk">5</span><div class="acts"><button class="btn" style="background:#0a58ca;padding:12px 30px;font-size:15px" tabindex="-1" type="button">Cancel</button><span style="font-size:11px;color:#444">Sign up</span></div></div>
+<div class="rowx"><span class="mk">6</span><div style="font-family:Consolas,monospace;font-size:11px;border:1px solid #bbb;padding:4px 8px;color:#555">ERR 0x80070005</div></div>
+</div>
+</div>
+<div class="q">For each number <b>1 to 6</b>: (i) name the <b>problem type</b> (see the vocabulary), (ii) explain <b>why it hurts the user</b>, (iii) propose a <b>fix</b>.</div>
+<table class="t"><tr><th>#</th><th>Problem type</th><th>Why it hurts the user</th><th>Fix</th></tr><tr><td style="width:6%"><b>1</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr><tr><td style="width:6%"><b>2</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr><tr><td style="width:6%"><b>3</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr><tr><td style="width:6%"><b>4</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr><tr><td style="width:6%"><b>5</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr><tr><td style="width:6%"><b>6</b></td><td class="blank" style="width:24%"></td><td class="blank"></td><td class="blank" style="width:28%"></td></tr></table>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol"><div class="kc"><h4>Problem 1: Low-contrast labels</h4><div class="kl"><b>On screen</b>"E-mail / Password" in very light grey on white</div><div class="kl"><b>Category</b><span class="ktag">Accessibility and readability</span></div><div class="kl"><b>Why it hurts</b>Users must squint, so they make more errors and give up sooner. It is worst outdoors or on a cheap screen.</div><div class="kex"><b>Example:</b> A student tries to log in on her phone on the bus, in sunlight, and cannot see which field is the password.</div><div class="kfix"><b>Fix:</b> Dark text on a light background with a contrast ratio of at least 4.5:1.</div></div><div class="kc"><h4>Problem 2: Tiny link</h4><div class="kl"><b>On screen</b>"Forgot password?" in 8px</div><div class="kl"><b>Category</b><span class="ktag">Accessibility and readability</span></div><div class="kl"><b>Why it hurts</b>The text is unreadable and the touch target is too small, so fingers miss it or hit a neighbour.</div><div class="kex"><b>Example:</b> A user with large thumbs taps "Sign up" instead and starts creating a second account.</div><div class="kfix"><b>Fix:</b> At least 14 to 16px text and a touch target of about 44px.</div></div><div class="kc"><h4>Problem 3: Rules shown too late</h4><div class="kl"><b>On screen</b>"Password needs 8+ characters, a digit and a symbol" appears only after submit</div><div class="kl"><b>Category</b><span class="ktag">Error prevention</span></div><div class="kl"><b>Why it hurts</b>The user fills the form, is rejected, and must start again. The error was avoidable.</div><div class="kex"><b>Example:</b> A student registers on a portal, types a password, submits, and only then learns it needs a symbol.</div><div class="kfix"><b>Fix:</b> Show the rules before typing, with a live checklist that ticks as the user types.</div></div><div class="kc"><h4>Problem 4: Vague button label</h4><div class="kl"><b>On screen</b>A grey "Go" button</div><div class="kl"><b>Category</b><span class="ktag">Match with the real world / clarity</span></div><div class="kl"><b>Why it hurts</b>"Go" does not say what will happen. The user hesitates, and the low contrast makes it look disabled.</div><div class="kex"><b>Example:</b> On a banking app, "Go" could mean "log in", "continue" or "transfer". A customer afraid of mistakes does not press it.</div><div class="kfix"><b>Fix:</b> Name the action: "Log in". Give the main button a strong colour.</div></div><div class="kc"><h4>Problem 5: Inverted hierarchy</h4><div class="kl"><b>On screen</b>A big blue "Cancel" button and "Sign up" as plain text</div><div class="kl"><b>Category</b><span class="ktag">Visual hierarchy</span></div><div class="kl"><b>Why it hurts</b>The eye goes to the least useful action, so users cancel by accident or miss the real action.</div><div class="kex"><b>Example:</b> On a payment page, the big "Cancel" button makes customers abandon the purchase by mistake.</div><div class="kfix"><b>Fix:</b> The main action is the most visible; "Cancel" is secondary (outlined or a plain link).</div></div><div class="kc"><h4>Problem 6: Technical error code</h4><div class="kl"><b>On screen</b>"ERR 0x80070005"</div><div class="kl"><b>Category</b><span class="ktag">Clear error messages and recovery</span></div><div class="kl"><b>Why it hurts</b>The user cannot understand what happened or what to do. The only choices are to try again blindly or to quit.</div><div class="kex"><b>Example:</b> A payment fails with "Error 402": the customer does not know if the money was taken.</div><div class="kfix"><b>Fix:</b> Plain words and a next step: "Wrong password. Try again or reset it."</div></div></div></details>
+<h3><span class="num">1b</span> Audit a complicated interface</h3>
+<p>This exam registration screen is complicated. Each element is marked with a letter, from <b>A to P</b>. <b>Some elements are problems, others are good</b>: do not flag the good ones.</p>
+<div aria-label="Exam registration screen (picture, not clickable)" class="win" style="max-width:720px">
+<div class="bar"><span>Exam registration portal</span><span>– ▢ ×</span></div>
+<div class="body" style="gap:10px">
+<div class="rowx" style="display:flex;align-items:center;gap:8px"><span class="mk b">A</span><span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#1d4ed8"></span><b style="font-size:15px">UniPortal</b></div>
+<div class="rowx promo"><span class="mk b">B</span>★ SPECIAL OFFER!!! Buy the exam-prep pack now ★</div>
+<div class="rowx"><span style="position:absolute;left:-26px;top:-2px"><span class="mk b" style="position:static">C</span></span><div class="nav" style="margin-left:0"><span>Hm</span><span>|</span><span>Acd</span><span>|</span><span>Rgstr</span><span>|</span><span>Cfg</span><span>|</span><span>Misc</span></div></div>
+<div class="rowx"><span class="mk b">D</span><div style="font-size:20px;font-weight:800">Exam registration</div></div>
+<div class="rowx"><span class="mk b">E</span><div class="acts"><span style="font-size:11px;color:#555">Step 3 of 7</span><button class="btn" style="background:#0a58ca" tabindex="-1" type="button">Next</button></div></div>
+<div class="rowx"><span class="mk b">F</span><div class="f" style="color:#aaa;width:45%">ID</div></div>
+<div class="rowx"><span class="mk b">G</span><div class="sel">Compilers<br/>Algebra 2<br/>Human-Computer Interaction<br/>Biology 101<br/>Databases<br/>Thermodynamics</div><div style="font-size:10px;color:#777">212 modules</div></div>
+<div class="rowx"><span class="mk b">H</span><div style="font-size:12px">Exam: <b>12/10/2026</b>  ·  Registered on: <b>Oct 12th, 2026</b>  ·  Opens: <b>2026-10-05</b></div></div>
+<div class="rowx"><span class="mk b">I</span><div style="font-size:9px;color:#d9d9d9">Deadline: 08:00</div></div>
+<div class="rowx"><span class="mk b">J</span><span style="display:inline-block;width:11px;height:11px;border:1px solid #777;vertical-align:middle"></span> <span style="font-size:12px">I do not wish to not receive e-mails</span></div>
+<div class="rowx"><span class="mk b">K</span><div class="acts"><span style="border:1px solid #bbb;padding:2px 6px;background:#f6f6f6;font-size:14px">🗑</span><span style="border:1px solid #bbb;padding:2px 6px;background:#f6f6f6;font-size:14px">⚙</span><span style="border:1px solid #bbb;padding:2px 6px;background:#f6f6f6;font-size:14px">⇧</span><span style="border:1px solid #bbb;padding:2px 6px;background:#f6f6f6;font-size:14px">☰</span></div></div>
+<div class="rowx"><span class="mk b">L</span><div class="acts"><button class="btn" tabindex="-1" type="button">Save</button><button class="btn" tabindex="-1" type="button">Delete registration</button></div></div>
+<div class="rowx"><span class="mk b">M</span><div style="font-size:10px;color:#888">Save clicked 10 seconds ago</div></div>
+<div class="rowx"><span class="mk b">N</span><div style="font-family:Consolas,monospace;font-size:11px;border:1px solid #bbb;padding:4px 8px;color:#555">NullPointerException at RegService.java:42</div></div>
+<div class="rowx"><span class="mk b">O</span><a style="font-size:11px;color:#1d4ed8;text-decoration:underline">Help (PDF, 84 pages)</a></div>
+<div class="rowx"><span class="mk b">P</span><button class="btn" style="background:#0a58ca;padding:10px 24px;font-size:14px" tabindex="-1" type="button">Register for this exam</button></div>
+</div>
+</div>
+<div class="q">For each letter: is it a <b>problem</b> or a <b>good element</b>? If it is a problem, give its <b>type</b>, <b>why it hurts the user</b> and a <b>fix</b>. Several types can be valid for one element if you can justify them.</div>
+<table class="t"><tr><th>#</th><th>Problem or good?</th><th>Problem type</th><th>Why it hurts the user</th><th>Fix</th></tr><tr><td style="width:6%"><b>A</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>B</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>C</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>D</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>E</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>F</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>G</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>H</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>I</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>J</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>K</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>L</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>M</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>N</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>O</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr><tr><td style="width:6%"><b>P</b></td><td class="blank" style="width:14%">☐ Problem<br/>☐ Good</td><td class="blank" style="width:20%"></td><td class="blank"></td><td class="blank" style="width:24%"></td></tr></table>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol"><p><b>Several categories can be valid for one element.</b> Accept any category the student can justify. 13 problems and 3 good elements (A, D and P): a student who flags a good element loses the point.</p><div class="kc good"><h4>A. Logo and name – good element (not a problem)</h4><div class="kl">Clear, no problem: it tells the user where they are.</div></div><div class="kc"><h4>B. Flashing promo banner</h4><div class="kl"><b>Category</b><span class="ktag">Minimalist design</span></div><div class="kl"><b>Why it hurts</b>The blinking, shouting banner steals attention from the registration task.</div><div class="kex"><b>Example:</b> A flashing "Special offer!" above an exam registration form pulls the eye away from the deadline.</div><div class="kfix"><b>Fix:</b> Remove it, or make it static and discreet.</div></div><div class="kc"><h4>C. Cryptic menu labels "Hm | Acd | Rgstr | Cfg | Misc"</h4><div class="kl"><b>Category</b><span class="ktag">Match with the real world</span></div><div class="kl"><b>Why it hurts</b>Abbreviations are not the users' words, so they have to guess.</div><div class="kex"><b>Example:</b> A new student clicks "Misc" hoping to find the timetable.</div><div class="kfix"><b>Fix:</b> Full words: Home, Academics, Registration, Settings.</div></div><div class="kc good"><h4>D. Page title "Exam registration" – good element (not a problem)</h4><div class="kl">Clear and in the user's words.</div></div><div class="kc"><h4>E. Wizard with only "Next" (step 3 of 7)</h4><div class="kl"><b>Category</b><span class="ktag">User control and freedom</span></div><div class="kl"><b>Why it hurts</b>No Back or Cancel: the user cannot correct a mistake or leave safely.</div><div class="kex"><b>Example:</b> A wrong module chosen in step 2 cannot be changed without restarting all 7 steps.</div><div class="kfix"><b>Fix:</b> Add Back and Cancel and keep the data already entered.</div></div><div class="kc"><h4>F. Field without a label (placeholder "ID")</h4><div class="kl"><b>Category</b><span class="ktag">Recognition rather than recall</span><span class="ktag">Error prevention</span></div><div class="kl"><b>Why it hurts</b>The placeholder disappears when typing and gives no format, so the user guesses.</div><div class="kex"><b>Example:</b> Is "ID" the national ID card number or the student number? Wrong guess: the form fails.</div><div class="kfix"><b>Fix:</b> A permanent label "Student ID (8 digits)" with an example.</div></div><div class="kc"><h4>G. 212-item unsorted dropdown</h4><div class="kl"><b>Category</b><span class="ktag">Flexibility and efficiency</span><span class="ktag">Recognition rather than recall</span></div><div class="kl"><b>Why it hurts</b>Scrolling hundreds of items is slow and depends on remembering exact names.</div><div class="kex"><b>Example:</b> Finding "Human-Computer Interaction" in an unsorted list takes minutes on a phone.</div><div class="kfix"><b>Fix:</b> Search or autocomplete, grouped by semester.</div></div><div class="kc"><h4>H. Three date formats on one screen</h4><div class="kl"><b>Category</b><span class="ktag">Consistency and standards</span></div><div class="kl"><b>Why it hurts</b>The same type of information is shown in three ways, so it can be misread.</div><div class="kex"><b>Example:</b> "12/10/2026" can be 12 October or 10 December: a student misses the right session.</div><div class="kfix"><b>Fix:</b> One format everywhere, e.g. 12 Oct 2026.</div></div><div class="kc"><h4>I. Tiny pale deadline (9px, light grey)</h4><div class="kl"><b>Category</b><span class="ktag">Accessibility and readability</span><span class="ktag">Visual hierarchy</span></div><div class="kl"><b>Why it hurts</b>The most critical information is the least visible.</div><div class="kex"><b>Example:</b> The student misses the 08:00 deadline because the line was unreadable and refused all late registrations.</div><div class="kfix"><b>Fix:</b> Larger, high-contrast text next to the button.</div></div><div class="kc"><h4>J. Double-negative checkbox "I do not wish to not receive e-mails"</h4><div class="kl"><b>Category</b><span class="ktag">Match with the real world</span><span class="ktag">Error prevention</span></div><div class="kl"><b>Why it hurts</b>Nobody can tell what ticking does.</div><div class="kex"><b>Example:</b> A student ticks it to stop e-mails and gets more of them.</div><div class="kfix"><b>Fix:</b> Positive wording: "Send me e-mails."</div></div><div class="kc"><h4>K. Icon-only buttons (trash, gear, upload, menu)</h4><div class="kl"><b>Category</b><span class="ktag">Recognition rather than recall</span><span class="ktag">Match with the real world</span></div><div class="kl"><b>Why it hurts</b>Unlabelled icons force users to guess their meaning.</div><div class="kex"><b>Example:</b> A user taps the upload icon expecting "share" and starts an upload instead.</div><div class="kfix"><b>Fix:</b> Add text labels and tooltips.</div></div><div class="kc"><h4>L. Save and Delete in the same style, side by side</h4><div class="kl"><b>Category</b><span class="ktag">Error prevention</span><span class="ktag">User control and freedom</span></div><div class="kl"><b>Why it hurts</b>A destructive action looks like a safe one and sits next to it, with no confirmation or undo.</div><div class="kex"><b>Example:</b> A tired user hits "Delete registration" instead of "Save", and the registration is gone.</div><div class="kfix"><b>Fix:</b> Separate them, style Delete as a danger action, ask for confirmation or offer Undo.</div></div><div class="kc"><h4>M. No feedback after Save ("clicked 10 seconds ago")</h4><div class="kl"><b>Category</b><span class="ktag">Visibility of system status</span></div><div class="kl"><b>Why it hurts</b>The user cannot tell whether the action worked.</div><div class="kex"><b>Example:</b> The student presses Save five times; the system registers five requests.</div><div class="kfix"><b>Fix:</b> A progress indicator and a confirmation message.</div></div><div class="kc"><h4>N. Technical error message (NullPointerException at RegService.java:42)</h4><div class="kl"><b>Category</b><span class="ktag">Clear error messages and recovery</span></div><div class="kl"><b>Why it hurts</b>Developer jargon with no explanation and no next step.</div><div class="kex"><b>Example:</b> The student sees the message and does not know if the registration was recorded.</div><div class="kfix"><b>Fix:</b> "Registration failed. Please try again in a few minutes or contact the office."</div></div><div class="kc"><h4>O. 84-page PDF as help</h4><div class="kl"><b>Category</b><span class="ktag">Help and documentation</span></div><div class="kl"><b>Why it hurts</b>Help is neither contextual nor searchable, so nobody uses it.</div><div class="kex"><b>Example:</b> To learn what "Student ID" means, the user must open and search an 84-page manual.</div><div class="kfix"><b>Fix:</b> Short contextual help next to fields and a searchable FAQ.</div></div><div class="kc good"><h4>P. Main action button "Register for this exam" – good element (not a problem)</h4><div class="kl">Specific label, strong colour, large target: a model for the main action.</div></div>
+<h4 style="margin:10px 0 4px">Marking guide (on 10)</h4>
+<table class="t"><tr><th>Criterion</th><th>Points</th></tr>
+<tr><td>Exercise 1a: problems found (1 point per 2 problems)</td><td>3</td></tr>
+<tr><td>Exercise 1b: problems found (at least 8 of 13 for full marks)</td><td>3</td></tr>
+<tr><td>Category chosen is defensible</td><td>2</td></tr>
+<tr><td>Fix is concrete and user-centred (not « make it better »)</td><td>2</td></tr></table>
+<p><b>Common mistakes:</b> flagging good elements (logo, title, main button) · saying « ugly » instead of naming the effect on the user · writing a fix that moves the problem (a bigger error code is still an error code) · mixing UI and UX: the problem is the interface detail, the UX is its effect (errors, effort, frustration).</p>
+</div></details>
+</div>
+<!-- EXERCISE 2 -->
+<div class="card">
+<h2>Exercise 2 · Adaptation situations</h2>
+<p>For each situation, apply the <b>4-step method</b>:</p>
+<ol>
+<li><b>Analyse</b> the context, the task, the user characteristics and the technology. What varies?</li>
+<li><b>Decide what to adapt.</b> Choose only what you can justify from your analysis.</li>
+<li><b>Decide who triggers</b> the adaptation: the user (adaptable), the system (adaptive) or both (mixed).</li>
+<li><b>Check the risks</b>: what if the system gets it wrong?</li>
+</ol>
+<p><b>Possible adaptations</b></p>
+<ul class="chk"><li>☐ Light content (text/PDF instead of heavy video)</li><li>☐ Hide secondary info</li><li>☐ Download for offline use</li><li>☐ Dark theme</li><li>☐ Larger text</li><li>☐ High contrast</li><li>☐ Larger buttons / touch targets</li><li>☐ Read-aloud / voice support</li><li>☐ Simplify: one task per screen (guided)</li><li>☐ Behaviour: draft saved, automatic retry, receipt after upload</li><li>☐ Shortcuts / quick actions</li><li>☐ Dense layout (progress, deadlines, grades)</li><li>☐ Behaviour: personalise from usage</li></ul>
+<div class="q"><b class="n">Situation 1.</b> Studying on a phone with a limited data pack
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+<div class="q"><b class="n">Situation 2.</b> Revising late at night in bed
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+<div class="q"><b class="n">Situation 3.</b> Campus Wi-Fi before a deadline
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+<div class="q"><b class="n">Situation 4.</b> First day of a new student
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+<div class="q"><b class="n">Situation 5.</b> Student with dyslexia or low vision
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+<div class="q"><b class="n">Situation 6.</b> Teacher uploading files from the office
+      <table class="t" style="margin-top:6px">
+<tr><td style="width:22%"><b>1 · Analyse</b><br/><span style="font-size:11px;color:#6b7280">context, task, user, technology: what varies?</span></td><td class="blank" style="height:48px"></td></tr>
+<tr><td><b>2 · What to adapt</b></td><td class="blank"></td></tr>
+<tr><td><b>3 · Who triggers</b><br/><span style="font-size:11px;color:#6b7280">adaptable / adaptive / mixed</span></td><td class="blank"></td></tr>
+<tr><td><b>4 · Risks</b></td><td class="blank" style="height:40px"></td></tr>
+</table>
+</div>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol"><p>Model answers following the 4-step method. <b>One possible answer per situation, not the only one.</b></p><div class="kc"><h4>1. Studying on a phone with a limited data pack</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: evening at home, family noise</li><li>Task: watch or read Lecture 3 and keep it (not urgent, repeated)</li><li>User: average student</li><li>Technology: phone, little data, unstable 3G/4G</li><li>Varies: the technology (bandwidth), not the user</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Light content: text/PDF instead of the 120 MB video</span><span class="ktag">Hide secondary info</span><span class="ktag">Download for offline use</span></div><div class="kl"><b>3 · Who triggers</b>Mixed: the system detects low data and suggests the light version, the student can switch back to video.</div><div class="krisk"><b>4 · Risks</b><ul><li>Wrong detection: a student on unlimited Wi-Fi is wrongly downgraded</li><li>Loss of control: the student loses demos and speech</li><li>Mitigation: a "Watch the video anyway" button showing its size</li></ul></div></div><div class="kc"><h4>2. Revising late at night in bed</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: 1 a.m., dark room, tired eyes</li><li>Task: read lessons and do exercises, long sessions</li><li>User: ordinary student</li><li>Technology: phone, low battery</li><li>Varies: the context (light, time) and the battery</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Dark theme</span><span class="ktag">Larger text</span><span class="ktag">Hide secondary info (forum, announcements)</span></div><div class="kl"><b>3 · Who triggers</b>Mixed: automatic dark mode by time of day, with a visible toggle. Dark mode also saves battery on OLED screens.</div><div class="krisk"><b>4 · Risks</b><ul><li>Wrong detection: the clock does not mean a dark room (bright room, night-shift worker)</li><li>Inconsistency: a dark page followed by a white PDF viewer causes glare</li><li>Privacy: no sensor or location needed, the clock is enough</li></ul></div></div><div class="kc"><h4>3. Campus Wi-Fi before a deadline</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: campus, crowded, stress, short sessions</li><li>Task: find the deadline and submit the file (critical, urgent)</li><li>User: students of all levels</li><li>Technology: overloaded Wi-Fi, slow pages</li><li>Varies: the task is critical and the network is overloaded</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Simplify: one task per screen</span><span class="ktag">Light content</span><span class="ktag">Hide secondary info</span><span class="ktag">Behaviour: draft saved, automatic retry, receipt after upload</span></div><div class="kl"><b>3 · Who triggers</b>Adaptive: under load the system switches to the light mode by itself, students have no time to look for settings.</div><div class="krisk"><b>4 · Risks</b><ul><li>The student cannot tell whether the file arrived: show a receipt with timestamp and file name, and a retry status</li><li>Hiding menus may remove help: keep a "Need help?" link</li><li>Consistency: same wording and button positions in the light mode</li></ul></div></div><div class="kc"><h4>4. First day of a new student</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: faculty entrance, nervous, in a queue</li><li>Task: find the timetable and the course list (simple but must be quick)</li><li>User: novice, never used the platform, afraid of mistakes</li><li>Technology: phone, average data</li><li>Varies: the user's experience</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Simplify: one task per screen, guided</span><span class="ktag">Hide secondary info</span><span class="ktag">Larger buttons / touch targets</span></div><div class="kl"><b>3 · Who triggers</b>Mixed: the system starts the guided mode at first login, the student can skip it at any time.</div><div class="krisk"><b>4 · Risks</b><ul><li>Wrong detection: a new device does not mean a novice</li><li>Loss of control and feeling patronised if the guide cannot be closed</li><li>Inconsistency when the guide disappears and the screen looks completely different</li><li>Mitigation: the guide ends when key tasks are done or on "Skip"</li></ul></div></div><div class="kc"><h4>5. Student with dyslexia or low vision</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: library or home, long reading sessions</li><li>Task: read lessons and PDFs (long, repeated)</li><li>User: dyslexia or low vision, reading is tiring</li><li>Technology: phone or laptop</li><li>Varies: the user's abilities (permanent, not a temporary situation)</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Larger text</span><span class="ktag">High contrast</span><span class="ktag">Larger buttons / touch targets</span><span class="ktag">Read-aloud / voice support</span><span class="ktag">Hide secondary info</span></div><div class="kl"><b>3 · Who triggers</b>Adaptable: the student chooses, options offered at first login and saved in the profile.</div><div class="krisk"><b>4 · Risks</b><ul><li>Privacy: never infer a disability, the student chooses</li><li>Visibility: options buried in settings go unfound, keep them one tap away</li><li>Inconsistency: the profile must follow the student across phone, laptop and PDFs</li><li>Stigma: present them as "display preferences" for everyone</li></ul></div></div><div class="kc"><h4>6. Teacher uploading files from the office</h4><div class="kl"><b>1 · Analyse</b></div><ul><li>Context: calm office, many tasks</li><li>Task: upload, grade, announce, every week</li><li>User: expert, wants speed</li><li>Technology: laptop, fast connection</li><li>Varies: the user's expertise and the task frequency</li></ul><div class="kl"><b>2 · What to adapt</b><span class="ktag">Shortcuts / quick actions</span><span class="ktag">Dense layout (progress, deadlines, grades)</span><span class="ktag">Behaviour: personalise from usage</span></div><div class="kl"><b>3 · Who triggers</b>Adaptable, with a few adaptive suggestions: the teacher sets their shortcuts, the system may suggest one after repeated actions but never rearranges the screen alone.</div><div class="krisk"><b>4 · Risks</b><ul><li>Wrong detection: usage-based reordering moves buttons the teacher relies on, or a substitute sees someone else's layout</li><li>Learnability: shortcuts nobody knows about are useless, show them in tooltips</li><li>Loss of control: keep a "Reset layout" option</li><li>Guided or simplified screens would slow this user down</li></ul></div></div>
+<h4 style="margin:10px 0 4px">Marking guide (on 10)</h4>
+<table class="t"><tr><th>Criterion</th><th>Points</th></tr>
+<tr><td>Task and user characteristics analysed in the student's own words</td><td>3</td></tr>
+<tr><td>Adaptations match the analysis, right « what » categories</td><td>3</td></tr>
+<tr><td>Trigger (adaptable / adaptive / mixed) chosen and justified</td><td>2</td></tr>
+<tr><td>At least one relevant risk identified</td><td>2</td></tr></table>
+<p><b>Common mistakes</b></p><ul>
+<li>Confusing user characteristics with context: « tired » is a state in the context, « dyslexia » or « novice » is a user characteristic.</li>
+<li>Ticking every adaptation instead of justifying each one from the analysis.</li>
+<li>Choosing « adaptive » for everything, which ignores loss of control.</li>
+<li>Forgetting step 4: ask « what if the system gets it wrong? »</li>
+<li>Treating a permanent trait (dyslexia) like a temporary situation (night time).</li></ul></div></details>
+</div>
+
+
+
+
+
+<script>/* Answer fields for the tutorials: students type their answers directly in the empty
+   cells of the tables and in a box under each question. Saved in the browser only.
+   Created by Yousra Izountar. */
+(function () {
+  'use strict';
+  var KEY = 'hci-td1';
+  var A = {};
+  try { A = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  var tm;
+  function save() { clearTimeout(tm); tm = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }, 250); }
+  function grow(t) { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function inSolution(n) { return !!(n.closest && n.closest('.locked, .sol, .solution, [data-sol]')); }
+
+  var css = '' +
+    '.ta-ans{display:block;width:100%;border:0;background:transparent;resize:none;overflow:hidden;font:inherit;color:#1e3a8a;padding:3px 4px;margin:0;min-height:30px;line-height:1.4}' +
+    'td.blank .ta-ans:focus,.ta-box .ta-ans:focus{outline:2px solid #2563eb;outline-offset:-2px;background:#eff6ff}' +
+    '.ta-box{margin:4px 0 12px}.ta-box label{display:block;font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}' +
+    '.ta-box .ta-ans{border:1.5px solid #93c5fd;border-radius:8px;background:#fff;min-height:64px;padding:8px 10px;font-size:14px}' +
+    '.ta-note{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;padding:7px 12px;margin:0 0 12px;font-size:13px;color:#065f46}' +
+    '@media print{.ta-ans{overflow:visible;border:0;resize:none}.ta-box .ta-ans{border:1px solid #94a3b8}.ta-note{display:none}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function mk(id, label) {
+    var t = document.createElement('textarea'); t.className = 'ta-ans'; t.rows = 1; t.value = A[id] || '';
+    t.setAttribute('aria-label', label); t.spellcheck = false;
+    t.addEventListener('input', function () { A[id] = t.value; if (!t.value) delete A[id]; grow(t); save(); });
+    return t;
+  }
+
+  function init() {
+    var all = [];
+    /* 1. empty table cells */
+    Array.prototype.forEach.call(document.querySelectorAll('td.blank'), function (td, i) {
+      if (inSolution(td)) return;
+      var row = td.parentNode, col = Array.prototype.indexOf.call(row.children, td) + 1;
+      var t = mk('b' + i, 'Your answer, row ' + (row.rowIndex + 1) + ', column ' + col);
+      td.appendChild(t); all.push(t);
+    });
+    /* 1b. tables without the 'blank' class (Tuto 2): empty cells become fillable, "[ ] Yes [ ] No" becomes real choices */
+    var ei = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('table.t'), function (tb) {
+      if (inSolution(tb) || tb.querySelector('td.blank')) return;
+      Array.prototype.forEach.call(tb.querySelectorAll('td'), function (td) {
+        if (td.querySelector('textarea,input')) return;
+        var txt = td.textContent.replace(/\u00a0/g, ' ').trim(), i = ei++;
+        if (!txt && !td.children.length) {
+          var t = mk('e' + i, 'Your answer'); td.appendChild(t); all.push(t);
+        } else if (/\u2610\s*Yes\s*\u2610\s*No/.test(txt)) {
+          var name = 'yn' + i; td.innerHTML = '';
+          ['Yes', 'No'].forEach(function (v) {
+            var l = document.createElement('label'); l.style.cssText = 'margin-right:8px;white-space:nowrap;cursor:pointer';
+            var r = document.createElement('input'); r.type = 'radio'; r.name = name; r.value = v; r.checked = A[name] === v;
+            r.addEventListener('change', function () { A[name] = v; save(); });
+            l.appendChild(r); l.appendChild(document.createTextNode(' ' + v)); td.appendChild(l);
+          });
+        }
+      });
+    });
+    /* 2. a box under each question that has no table to fill in */
+    Array.prototype.forEach.call(document.querySelectorAll('.q'), function (q, i) {
+      if (inSolution(q)) return;
+      var n = q.nextElementSibling, hasTable = false;
+      while (n && !n.matches('.q, .locked, .sit, h2, h3')) {
+        if (n.querySelector && (n.querySelector('td.blank') || n.matches('table'))) { hasTable = true; break; }
+        if (n.matches('p') && /Solution/i.test(n.textContent)) break;
+        n = n.nextElementSibling;
+      }
+      if (hasTable) return;
+      var lab = (q.querySelector('.n') || {}).textContent || ('Q' + (i + 1));
+      var box = document.createElement('div'); box.className = 'ta-box';
+      var id = 'q' + i, l = document.createElement('label'); l.textContent = 'Your answer to ' + lab.replace(/\.$/, ''); l.setAttribute('for', 'ta-' + id);
+      var t = mk(id, l.textContent); t.id = 'ta-' + id;
+      box.appendChild(l); box.appendChild(t); q.parentNode.insertBefore(box, q.nextSibling); all.push(t);
+    });
+    if (!all.length) return;
+    /* 3. one-line hint under the title */
+    var tb = document.querySelector('.title-block');
+    if (tb) {
+      var note = document.createElement('div'); note.className = 'ta-note';
+      note.innerHTML = '&#9997;&#65039; <b>Write your answers here.</b> Type in the empty cells and answer boxes. They are saved in this browser only.';
+      tb.parentNode.insertBefore(note, tb.nextSibling);
+    }
+    all.forEach(grow);
+    window.addEventListener('resize', function () { all.forEach(grow); });
+    window.addEventListener('beforeprint', function () { all.forEach(grow); });
+    document.addEventListener('toggle', function () { all.forEach(grow); }, true);
+    window.addEventListener('load', function () { all.forEach(grow); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script><script>(function(){
+var C=[].slice.call(document.querySelectorAll('.card')),K='hci-tdat'+document.title,at=0;try{at=+localStorage.getItem(K)||0}catch(e){}
+function name(c){var h=c.querySelector('h2');return h?h.textContent.replace(/^[^A-Za-z0-9]+/,'').replace(/\s*·.*/,'').trim().slice(0,30):'Part'}
+var st=document.createElement('div');st.id='st';C.forEach(function(c,i){var b=document.createElement('button');b.textContent=name(c);b.onclick=function(){go(i)};st.appendChild(b)});C[0].parentNode.insertBefore(st,C[0]);
+var nv=document.createElement('div');nv.className='nv';nv.innerHTML='<button id="p">Previous</button><button class="go" id="n">Next part</button>';C[C.length-1].after(nv);
+function go(i,q){at=Math.max(0,Math.min(C.length-1,i));C.forEach(function(c,j){c.classList.toggle('on',j===at);st.children[j].classList.toggle('on',j===at)});document.getElementById('p').style.display=at?'':'none';document.getElementById('n').style.display=at<C.length-1?'':'none';try{localStorage.setItem(K,at)}catch(e){}dispatchEvent(new Event('resize'));if(!q)parent.postMessage({top:1},'*');h()}
+document.getElementById('p').onclick=function(){go(at-1)};document.getElementById('n').onclick=function(){go(at+1)};
+[].forEach.call(document.querySelectorAll('.sol'),function(s){var H=[];
+ [].forEach.call(s.querySelectorAll('table.t tr'),function(r){var d=[].slice.call(r.children).filter(function(x){return x.tagName==='TD'});if(d.length<2)return;d.slice(d.length>2&&d[0].textContent.trim().length<4?2:1).forEach(function(x){H.push(x)})});
+ [].forEach.call(s.querySelectorAll('.kc'),function(k){[].slice.call(k.children).slice(1).forEach(function(x){if(x.tagName!=='TABLE')H.push(x)})});
+ if(!H.length)return;H.forEach(function(x){x.classList.add('hid');x.addEventListener('click',function(){x.classList.remove('hid');h()})});
+ var t=document.createElement('p');t.className='hint';t.innerHTML='Say your answer, then tap a yellow zone to check it. <button>Show everything</button>';t.querySelector('button').onclick=function(){H.forEach(function(x){x.classList.remove('hid')});t.remove();h()};s.insertBefore(t,s.firstChild)});
+function h(){parent.postMessage({tdh:Math.ceil(document.body.getBoundingClientRect().height)+24},'*')}
+new ResizeObserver(h).observe(document.body);addEventListener('load',h);document.addEventListener('toggle',h,true);go(at,1)})()</script></body></html>

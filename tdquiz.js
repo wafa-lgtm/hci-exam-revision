@@ -1,0 +1,87 @@
+/* Practice made from the TDs; answers follow the teacher's solutions */
+const TDQ = {
+DESIGN: [
+["A student uploads a file in the wrong format. The site displays \"Error 500\".", "Quality of error messages", "V", "The message gives neither the cause nor what to do. Fix: \"Only PDF files up to 10 MB are accepted.\"", "TD5.1"],
+["Under the field \"Student number\": \"8 digits, for example 20231234\".", "Prompting", "R", "The student knows what to type and in which format, before typing.", "TD5.1"],
+["Timetable, exams and results are in one framed block \"My studies\"; the procedures are in another block of a different colour.", "Grouping / distinction", "R", "Grouped by location (the frame) and by format (the colour).", "TD5.1"],
+["The re-registration deadline is in light grey, 9 px, at the bottom of the page.", "Legibility", "V", "The most important information is the hardest to read. Fix: 16 px or more, contrast 4.5 : 1.", "TD5.1"],
+["The Send button shows nothing for ten seconds while a file uploads.", "Immediate feedback", "V", "The student cannot tell whether the click worked. Fix: a progress bar, then a message.", "TD5.1"],
+["To request a certificate, students retype their name, number and faculty, already known from the login, over seven steps.", "Minimal actions", "V", "Repeated information and too many steps. Fix: prefill, and only two steps.", "TD5.1"],
+["The home page has 60 links, four banners, a news ticker and a weather widget.", "Information density", "V", "Too much at the same time. Fix: three quick tiles, the rest in a few menus.", "TD5.1"],
+["A video starts and a pop-up opens as soon as the page loads.", "Explicit user action", "V", "The system acts without being asked. Fix: nothing starts before the user presses Play.", "TD5.1"],
+["Every step of the form has Back, Cancel and Save draft.", "User control", "R", "The student can leave, come back and continue at her own pace.", "TD5.1"],
+["Before deleting a document: \"Delete this file? This cannot be undone\", with Cancel and Delete.", "Error protection", "R", "A destructive action is confirmed.", "TD5.1"],
+["The same button is \"Submit\" here, \"Validate\" there and \"Send\" elsewhere, and it changes side.", "Consistency", "V", "Same function, different names and places. Fix: one name and one position.", "TD5.1"],
+["Open procedures have a red padlock and closed procedures a green check mark.", "Significance of codes", "V", "The signs say the opposite of their usual meaning.", "TD5.1"],
+["The Arabic version keeps the menu on the left and the text aligned to the left.", "Compatibility", "V", "Arabic is read from right to left. Fix: mirror the layout.", "TD5.1"],
+["On the summary page, each value has its own \"Edit\" link.", "Error correction", "R", "One value can be corrected without starting again.", "TD5.1"],
+["A field shows only a pale \"ID\", with no format.", "Prompting", "V", "Which identifier? Fix: \"Student number (8 digits)\" with an example.", "TD5.1, form"],
+["The labels are \"Name\", \"Prénom\" and \"Faculty\" on the same form.", "Consistency", "V", "The same kind of label in several languages. Fix: one language per version.", "TD5.1, form"],
+["The birth date forces YYYY/MM/DD.", "Compatibility", "V", "It does not match the users' DD/MM/YYYY habit.", "TD5.1, form"],
+["The form asks for the student number a second time.", "Minimal actions", "V", "The student retypes data already given. Fix: remove the field.", "TD5.1, form"],
+["A red message says \"Invalid input (code 17)\".", "Quality of error messages", "V", "No cause and no remedy. Fix: \"The number must contain 8 digits. You typed 7.\"", "TD5.1, form"],
+["A big red \"Delete my request\" sits next to \"Send\", with no confirmation.", "Error protection", "V", "A destructive action looks like a main one. Severity 4.", "TD5.1, form"],
+["The status CLOSED is shown with a green check mark.", "Significance of codes", "V", "Green check says OK, the word says closed.", "TD5.1, form"]
+],
+PHASE: [
+["Observe students using the current site", "Discover"],
+["Write a persona of a typical L3 student", "Define"],
+["Sketch ten layouts for the home page", "Develop"],
+["Run a usability test with five students", "Deliver"],
+["Place the features in a priority matrix", "Define"],
+["Interview the administration staff", "Discover"],
+["Draw the journey map of a student", "Define"],
+["Build a clickable prototype", "Develop"],
+["Publish the site and monitor complaints", "Deliver"],
+["Run a card sorting session", "Discover"],
+["Brainstorm ideas for the student space", "Develop"],
+["Write \"How might we help students…?\"", "Define"]
+],
+METHOD: [
+["Sara said she feels lost each time she looks for her results.", "Interview"],
+["We saw students zooming and scrolling sideways on their phones.", "Observation"],
+["Staff explained, answering prepared questions, that five questions come back all the time.", "Interview"],
+["During a team session, a designer suggested a chatbot.", "Brainstorming"],
+["In an informal talk, a group of students said they want the timetable in one click.", "Discussion"],
+["Sara leaves the site and asks on Facebook. Nobody asked her anything, we watched.", "Observation"],
+["Sara put \"timetable\" and \"results\" in a group she named \"My studies\".", "Card sorting"],
+["The team proposed a deadline calendar.", "Brainstorming"],
+["Teachers told us, in an open exchange, that they want to publish in a few clicks.", "Discussion"]
+],
+PROB: [
+["\"E-mail\" and \"Password\" in very light grey on white", "Accessibility and readability"],
+["The password rules appear only after submitting", "Error prevention"],
+["A login button that just says \"Go\"", "Match with the real world"],
+["A big blue \"Cancel\" and \"Sign up\" in plain text", "Visual hierarchy"],
+["\"ERR 0x80070005\"", "Clear error messages"],
+["A flashing \"SPECIAL OFFER!!!\" banner above the form", "Minimalist design"],
+["Menu labels \"Hm | Acd | Rgstr | Cfg | Misc\"", "Match with the real world"],
+["Step 3 of 7 with only a \"Next\" button", "User control and freedom"],
+["212 modules in an unsorted list, without search", "Flexibility and efficiency"],
+["Three date formats on one screen", "Consistency and standards"],
+["A bin, a gear and an arrow with no label", "Recognition rather than recall"],
+["Save was clicked 10 seconds ago and nothing changed", "Visibility of system status"],
+["Help is an 84-page PDF", "Help and documentation"],
+["Save and Delete side by side, same style, no confirmation", "Error prevention"],
+["The deadline in 9 px, light grey", "Accessibility and readability"]
+],
+CONCEPTS: [
+"Miller",
+"Hick",
+"2 seconds",
+"3 clicks",
+"Fitts",
+"Affordance",
+"Proximity",
+"Similarity",
+"Colours",
+"Reading direction",
+"Text"
+],
+SCREENS: [
+{"n": "MSS, sport schedule", "v": "pynnnnnnnnn", "w": ["The table and menu are within 7 ± 2, but about ten elements must be handled below the table.", "Few options: 2 menu entries and 5 sessions.", "3 s between the menu and the sessions screen, with no indicator.", "3 clicks only open the screen. The real task needs more.", "Small \"Gérer les séances\" button at the bottom of an almost empty page; tiny Add.", "Very pale placeholders look disabled, and nothing says to select a row first.", "The add form looks like part of the registration; the name, conditions and button are far apart.", "Same data, different formats: \"deux heures\", \"1h30\"; \"2 / 5\", \"moyenne\".", "Cyan home page and pink screens with no link; weak contrast.", "The fields are not in the same order as the table columns.", "Mixed fonts, an emoticon, \"Add\" in English, \"Error !!!\" with no explanation."]},
+{"n": "FabLab management", "v": "ynnynnnnnnn", "w": ["Six materials, and the stock is displayed.", "Each drop-down has 12 values for a simple quantity.", "3 s on the way back to the home page, with no indicator.", "Exactly 3 clicks, or 1 with the button.", "Tiny drop-downs, small and faint Send button.", "\"Envoyer !\" is grey and looks disabled; the text area has no label.", "The stock and the order rows are not in the same order, so users may order the wrong material.", "Items of the same kind are not aligned.", "Everything is green, even the errors.", "The control comes before its label, and Send before the conditions.", "\"Plz try later\", \"Qq chose\": technical, slang, no solution."]},
+{"n": "ARC, theatre booking", "v": "yynynnnynpn", "w": ["Six plays, five categories, five fields.", "Few options overall.", "4 s on the way back, with no indicator.", "The form is reached in exactly 3 clicks.", "Small check boxes; small OK and Annuler buttons.", "Pale placeholders, no label on the category, flat grey button.", "Fields scattered with large gaps; nothing separates the plays from the personal details.", "The six plays share the same layout.", "Grey background, weak contrast; the error turns the button red.", "The plays follow the Z, but the e-mail comes after the category.", "Monospaced font, long paragraph, \"ERROR 2\", ARC and ART."]},
+{"n": "Sport registration", "v": "nnnynnpnnnn", "w": ["13 activities in the list.", "Long list, calendar, upload and choices at the same time.", "The error appears only after 3 s, with no indicator.", "Everything is on one screen.", "Valider is a tiny link next to a large Annuler.", "Valider looks like a link, Annuler looks like the main button.", "Labels are close to their fields, but the certificate button and the action buttons are far away.", "Valider and Annuler are the same level but styled differently.", "Dark blue subtitle on a blue banner is almost unreadable.", "The calendar at the top right breaks the path.", "\"Le champs File ne peut pas être nul\", and the final message gives the wrong sport."]}
+]
+};

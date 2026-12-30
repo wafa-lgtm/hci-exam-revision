@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TD 3</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600&display=swap"><style>
+@page { size: A4; margin: 10mm 12mm 12mm 12mm; }
+:root{ --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --main:#7a2f4a; --soft:#e8f0fe;
+       --ok:#15803d; --okbg:#dcfce7; --ko:#b91c1c; --kobg:#fee2e2; --part:#a16207; --partbg:#fef3c7; }
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.45;
+     font-size:14px;margin:0 auto;padding:16px;max-width:900px}
+.hdr{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,#7a2f4a,#7a2f4a);color:#fff;border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.hdr img{max-height:60px;width:auto;background:#fff;border-radius:50%;padding:3px}
+.hdr .l{font-size:11px;line-height:1.35}.hdr .r{font-size:11px;line-height:1.35;text-align:right}
+.header-table{width:100%;border-collapse:collapse;border-bottom:2px double var(--main);margin-bottom:12px}
+.header-table td{vertical-align:middle;padding:0 0 6px 0}
+.header-left{width:38%;font-size:11px;line-height:1.3}
+.header-center{width:24%;text-align:center}
+.header-center img{max-height:55px;width:auto}
+.header-right{width:38%;text-align:right;font-size:11px;line-height:1.3}
+.title-block{text-align:center;background:var(--soft);border:1.5px solid var(--main);border-radius:8px;padding:10px;margin-bottom:14px}
+.title-block h1{margin:0;font-size:19px;color:var(--main);text-transform:uppercase}
+.title-block h2{margin:3px 0 0;font-size:13px;color:#4b5563;font-weight:600}
+.card{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;padding:12px 14px}
+.card h2{margin:0 0 8px;font-size:16px;color:var(--main);border-bottom:1px solid var(--line);padding-bottom:4px}
+.card h3{margin:12px 0 4px;font-size:14px;color:#111827}
+ul,ol{margin:4px 0;padding-left:22px} li{margin:3px 0}
+.tag{display:inline-block;background:var(--soft);color:var(--main);border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;margin-right:3px}
+.objectives{background:#f3f7ff;border-left:4px solid var(--main)}
+.q{background:#f3f4f6;border-left:3px solid var(--main);padding:8px 10px;margin:8px 0;border-radius:0 6px 6px 0}
+.q b.n{color:var(--main)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#f9fafb;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+table.t th{background:var(--soft);color:var(--main)}
+details{margin:6px 0}
+details>summary{cursor:pointer;font-weight:700;color:var(--main);padding:5px 10px;background:var(--soft);border-radius:6px;list-style:none}
+details>summary::before{content:"\25B6\00A0";font-size:11px}
+details[open]>summary::before{content:"\25BC\00A0"}
+details>.sol{border:1px solid #bfd4fb;border-top:none;padding:8px 12px;border-radius:0 0 6px 6px;background:#fcfcff}
+.ans{color:#166534;font-weight:600}
+.toolbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.toolbar button{font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--main);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.toolbar button.alt{background:#fff;color:var(--main);border:1.5px solid var(--main)}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-top:4px;white-space:nowrap}
+.b-ko{background:var(--kobg);color:var(--ko)} .b-ok{background:var(--okbg);color:var(--ok)} .b-part{background:var(--partbg);color:var(--part)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+.cap{font-size:12px;color:var(--muted);margin:3px 0 8px}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9;overflow:auto;cursor:zoom-out;padding:12px}
+#lb img{display:block;margin:0 auto;max-width:none;width:min(2200px,200vw)}
+.locked{border:1.5px dashed #bfd4fb;background:#f3f7ff;color:var(--main);font-weight:700;padding:7px 12px;border-radius:6px;margin:6px 0}
+.unlock{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.unlock input{font:inherit;font-size:13px;padding:6px 10px;border:1.5px solid var(--main);border-radius:6px;min-width:240px}
+#msg{font-size:12px;font-weight:600;color:var(--ko)}
+.num{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--main);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
+.annot{position:relative;margin:6px 0 4px}
+.annot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.bx{position:absolute;border:2px solid hsl(var(--h) 85% 42%);background:hsl(var(--h) 85% 50% / .14);border-radius:3px;pointer-events:none}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:hsl(var(--h) 85% 38%);color:#fff;font:700 11px Arial,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:4px 0 8px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;background:hsl(var(--h) 85% 38%);color:#fff;font:700 10px/16px Arial,sans-serif;text-align:center;font-style:normal;margin-right:4px}
+.footer{text-align:center;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
+@media (max-width:640px){.hdr{grid-template-columns:1fr;text-align:center}.hdr .r{text-align:center}.grid-2{grid-template-columns:1fr}.header-table td{display:block;width:100%!important;text-align:center!important}}
+@media print{
+  body{font-size:11px;padding:0;max-width:none}
+  .toolbar,#lb{display:none!important}
+  .card{page-break-inside:avoid}
+  .screen{page-break-before:always}
+  table.t tr{page-break-inside:avoid}
+  .shot{cursor:default}
+}
+
+.dd{display:block;margin:8px auto;max-width:640px;width:100%;height:auto}
+.dd .sh{fill:#e8f0fe;stroke:#7a2f4a;stroke-width:2}
+.dd .ci{fill:#7a2f4a}.dd text{font:700 15px Arial,sans-serif;fill:#fff;text-anchor:middle}
+.dd .sm{font:12px Arial,sans-serif;fill:#374151;font-weight:400}
+.kc{border:1px solid var(--line);border-left:4px solid var(--main);border-radius:6px;padding:8px 10px;margin:8px 0;background:#fff;break-inside:avoid}
+.kc h4{margin:0 0 4px;font-size:14px}
+.ktag{display:inline-block;background:var(--soft);color:var(--main);border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;margin:1px 3px 1px 0}
+.mx{display:grid;grid-template-columns:28px 1fr 1fr;grid-template-rows:auto auto 24px;gap:4px;margin:8px 0;font-size:13px}
+.mx .ax{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:700;color:var(--main);grid-row:1/3}
+.mx .qd{border:1.5px solid var(--main);border-radius:6px;min-height:92px;padding:6px 8px}
+.mx .qd b{color:var(--main);display:block;font-size:12px;margin-bottom:3px}
+.mx .xl{grid-column:2/4;text-align:center;font-weight:700;color:var(--main)}
+.chk{columns:3;column-gap:16px;list-style:none;padding:0;font-size:13px}.chk li{break-inside:avoid}
+@media(max-width:640px){.chk{columns:2}}
+table.t td.blank{height:34px}
+table.jm th:first-child,table.jm td:first-child{width:14%;font-weight:700;background:var(--soft)}
+table.jm td{font-size:12px}
+.tree ul{list-style:none;padding-left:18px;border-left:2px solid var(--line);margin:2px 0}
+.tree>ul{border-left:0;padding-left:0}
+
+:root{color-scheme:light;--ink:#2d2629;--muted:#695e62;--line:#e0d6c9;--main:#7a2f4a;--soft:#f6e8ec}
+body{font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;max-width:none;padding:2px 0 20px;background:#fbf7ef;color:var(--ink);overflow-x:hidden}
+h2,h3,h4{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600}
+.card{display:none;background:#fff;border:2px solid var(--line);padding:24px 26px;border-radius:20px;margin:0}.card.on{display:block}
+.card h2{font-size:28px;line-height:1.2;border:0;margin:0 0 14px;color:var(--ink)}.card h3{font-size:21px;margin-top:26px;color:var(--ink)}
+.objectives{border-left:2px solid var(--line);background:#fff}.part .ic,.meta{display:none}
+.q{background:#fdf0c8;border:0;border-radius:14px;padding:14px 18px;margin:20px 0 10px}
+table.t{font-size:16px;display:block;overflow-x:auto;border:0}table.t th,table.t td{border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-width:92px}table.t th{background:var(--soft);color:var(--ink)}table.t td:first-child,table.t th:first-child{min-width:34px}
+.sol table.t td{min-width:140px}.sol table.t td:first-child{min-width:34px}
+details.sol-d{margin:18px 0 22px}details>summary{font-size:17px;padding:13px 18px;background:var(--main);color:#fff;border-radius:14px;min-height:48px}
+details>.sol{background:#fff;border:2px solid var(--main);border-top:0;border-radius:0 0 14px 14px;padding:16px 18px;overflow-x:auto}
+details.mine>summary{background:#8a5f00}details.mine>.sol{border-color:#8a5f00}
+.badge,.legend,.cap,.ktag,.box{font-size:15px}.kc{border:2px solid var(--line);border-radius:14px;padding:14px 18px}.kc h4{font-size:18px}.kl{font-weight:700}
+.try{background:#f6e8ec;border:0;border-radius:14px}.ta-note{display:none}
+.ta-ans{color:#4a2a63!important;font-size:17px!important}.ta-box label{font-size:15px!important;text-transform:none!important;letter-spacing:0!important;color:#695e62!important}.ta-box .ta-ans{border:2px solid #cfc3b4!important;border-radius:12px!important}
+.hid{background:#ffdf8c!important;cursor:pointer;color:transparent!important}.hid *{visibility:hidden}
+#st{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px}#st button,.nv button{font:700 16px/1.3 "Atkinson Hyperlegible",sans-serif;min-height:46px;border-radius:14px;border:2px solid #7a2f4a;background:transparent;color:#7a2f4a;padding:8px 16px;cursor:pointer;flex:none}#st button.on,.nv .go{background:#7a2f4a;color:#fff}
+.nv{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hint{background:#fdf0c8;border-radius:12px;padding:10px 16px;margin:0 0 12px}.hint button{font:inherit;font-weight:700;color:#7a2f4a;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #7a2f4a!important;outline-offset:2px}.lb{font-size:15px!important;color:#695e62!important}.crit .cc p{font-size:16px!important}#q1zone,#q1zone *{font-size:16px!important;text-transform:none!important;letter-spacing:0!important}.card p{font-size:16.5px!important}img{max-width:100%}@media(max-width:600px){.card{padding:18px 14px}}
+</style></head><body><div class="title-block" hidden></div>
+
+
+
+
+<div class="card objectives">
+<h2>Objectives</h2>
+<p>By the end of this tutorial, you should be able to:</p>
+<ul>
+<li>Explain the <b>Double Diamond</b>: its four phases, divergent and convergent thinking, and why we iterate.</li>
+<li>Choose and justify a <b>discovery method</b> (interview, observation, discussion, brainstorming, card sorting).</li>
+<li><b>Define</b> the problem: write insights and a problem statement, build a <b>persona</b>, a <b>priority matrix</b>, a <b>journey map</b> and an <b>information architecture</b>.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Context · Redesign of the university website</h2>
+<p>You are part of a design team in charge of the <b>redesign of the University of Algiers 1 website</b>. Today it is hard to use: students, teachers and administrative staff often cannot find what they need. The team starts a user-centred design process with the Double Diamond.</p>
+<p>Throughout the tutorial, the main user is <b>Sara</b>, a L3 ISIL student. The secondary users are teachers and administrative staff.</p>
+</div>
+<!-- PART 1 -->
+<div class="card">
+<h2>Part 1 · The Double Diamond (general concepts)</h2>
+<svg aria-label="Double Diamond" class="dd" role="img" viewbox="0 0 620 200"><path class="sh" d="M30,100 L165,30 L165,170 Z"></path><circle class="ci" cx="110" cy="100" r="15"></circle><text x="110" y="105">A</text><path class="sh" d="M165,30 L300,100 L165,170 Z"></path><circle class="ci" cx="220" cy="100" r="15"></circle><text x="220" y="105">B</text><path class="sh" d="M320,100 L455,30 L455,170 Z"></path><circle class="ci" cx="400" cy="100" r="15"></circle><text x="400" y="105">C</text><path class="sh" d="M455,30 L590,100 L455,170 Z"></path><circle class="ci" cx="510" cy="100" r="15"></circle><text x="510" y="105">D</text><text class="sm" style="text-anchor:start;fill:#6b7280" x="30" y="195">Problem space</text><text class="sm" style="text-anchor:start;fill:#6b7280" x="320" y="195">Solution space</text></svg>
+<div class="q"><b class="n">Q1.</b> Name the phases <b>A, B, C, D</b>. For each, say whether the thinking is <b>divergent</b> or <b>convergent</b>, and give its goal in one sentence. What do the first and the second diamond aim at?</div>
+<table class="t"><tr><th>Letter</th><th>Phase</th><th>Divergent / convergent</th><th>Goal</th></tr>
+<tr><td><b>A</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>B</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>C</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>D</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+<div class="q"><b class="n">Q2.</b> Define <b>divergence</b> and <b>convergence</b>. Give one example of each in the university website project.</div>
+<div class="q"><b class="n">Q3.</b> For each activity, give the <b>phase</b> (Discover, Define, Develop, Deliver) and the <b>thinking</b> (divergent or convergent).</div>
+<table class="t"><tr><th>#</th><th>Activity</th><th>Phase</th><th>Thinking</th></tr><tr><td><b>1</b></td><td>Observe students using the current site in the computer lab</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>2</b></td><td>Write a persona of a typical L3 student</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>3</b></td><td>Sketch ten different layouts for the home page</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>4</b></td><td>Run a usability test with five students on the prototype</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>5</b></td><td>Place the candidate features in a priority matrix</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>6</b></td><td>Interview the administration staff</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>7</b></td><td>Draw the journey map of a student looking for results</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>8</b></td><td>Build a clickable prototype in Figma</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>9</b></td><td>Publish the new site and monitor visits and complaints</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>10</b></td><td>Run a card sorting session on the menu items</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>11</b></td><td>Hold a brainstorming session on ideas for the student space</td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>12</b></td><td>Write the problem statement "How might we help students find information in one click?"</td><td class="blank"></td><td class="blank"></td></tr></table>
+<div class="q"><b class="n">Q4.</b> Why is <b>iteration</b> important, especially between Develop and Deliver? Give an example for the website.</div>
+<div class="q"><b class="n">Q5.</b> How does involving users in <b>each phase</b> improve the site?</div>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol">
+<svg aria-label="Double Diamond" class="dd" role="img" viewbox="0 0 620 200"><path class="sh" d="M30,100 L165,30 L165,170 Z"></path><circle class="ci" cx="110" cy="100" r="15"></circle><text x="110" y="105">D</text><path class="sh" d="M165,30 L300,100 L165,170 Z"></path><circle class="ci" cx="220" cy="100" r="15"></circle><text x="220" y="105">D</text><path class="sh" d="M320,100 L455,30 L455,170 Z"></path><circle class="ci" cx="400" cy="100" r="15"></circle><text x="400" y="105">D</text><path class="sh" d="M455,30 L590,100 L455,170 Z"></path><circle class="ci" cx="510" cy="100" r="15"></circle><text x="510" y="105">D</text><text class="sm" style="text-anchor:start;fill:#6b7280" x="30" y="195">Problem space</text><text class="sm" style="text-anchor:start;fill:#6b7280" x="320" y="195">Solution space</text></svg>
+<table class="t"><tr><th>Letter</th><th>Phase</th><th>Thinking</th><th>Goal</th></tr>
+<tr><td>A</td><td>Discover</td><td>Divergent (open up)</td><td>Understand the users and the context: collect a wide range of insights.</td></tr>
+<tr><td>B</td><td>Define</td><td>Convergent (narrow down)</td><td>Make sense of the findings and choose <b>the right problem</b> to solve.</td></tr>
+<tr><td>C</td><td>Develop</td><td>Divergent</td><td>Generate many possible solutions, sketch and prototype them.</td></tr>
+<tr><td>D</td><td>Deliver</td><td>Convergent</td><td>Test, refine and release <b>the right solution</b>.</td></tr></table>
+<p><b>First diamond</b> = the right problem (Discover + Define). <b>Second diamond</b> = the right solution (Develop + Deliver).</p>
+<h4>Q2 · Divergence and convergence</h4>
+<p><b>Divergence</b>: widening the options, no judgement, quantity first. Example: collecting what students, teachers and staff say about the site (interviews, observation), or sketching ten home page layouts.</p>
+<p><b>Convergence</b>: selecting, grouping and deciding based on criteria. Example: grouping the findings into three insights, or choosing three features with the priority matrix.</p>
+<h4>Q3 · Classification of the 12 activities</h4>
+<table class="t"><tr><th>#</th><th>Activity</th><th>Phase</th><th>Thinking</th></tr>
+<tr><td>1</td><td>Observe students using the current site in the computer lab</td><td>Discover</td><td>Divergent</td></tr><tr><td>2</td><td>Write a persona of a typical L3 student</td><td>Define</td><td>Convergent</td></tr><tr><td>3</td><td>Sketch ten different layouts for the home page</td><td>Develop</td><td>Divergent</td></tr><tr><td>4</td><td>Run a usability test with five students on the prototype</td><td>Deliver</td><td>Convergent</td></tr><tr><td>5</td><td>Place the candidate features in a priority matrix</td><td>Define</td><td>Convergent</td></tr><tr><td>6</td><td>Interview the administration staff</td><td>Discover</td><td>Divergent</td></tr><tr><td>7</td><td>Draw the journey map of a student looking for results</td><td>Define</td><td>Convergent</td></tr><tr><td>8</td><td>Build a clickable prototype in Figma</td><td>Develop</td><td>Divergent</td></tr><tr><td>9</td><td>Publish the new site and monitor visits and complaints</td><td>Deliver</td><td>Convergent</td></tr><tr><td>10</td><td>Run a card sorting session on the menu items</td><td>Discover</td><td>Divergent</td></tr><tr><td>11</td><td>Hold a brainstorming session on ideas for the student space</td><td>Develop</td><td>Divergent</td></tr><tr><td>12</td><td>Write the problem statement "How might we help students find information in one click?"</td><td>Define</td><td>Convergent</td></tr></table>
+<p><b>Accepted nuance:</b> brainstorming can also appear in Discover (to explore the problem) or in Define (to reframe it). Accept it if the student justifies it. Card sorting is a Discover method that produces material for the Define phase.</p>
+<h4>Q4 · Why iterate</h4>
+<p>Nobody gets it right the first time: tests on the prototype reveal problems that send the team back to sketches (Develop) or even to the problem statement. Example: a usability test shows students do not see the « Results » shortcut, so the team redesigns the home page and tests again before publishing. Iterating is cheaper on a prototype than on the published site.</p>
+<h4>Q5 · Users in each phase</h4>
+<ul><li><b>Discover</b>: interviews, observation, card sorting with students, teachers and staff.</li><li><b>Define</b>: validate the persona and the problem statement with real users.</li><li><b>Develop</b>: co-design sessions and tests on low-fidelity prototypes.</li><li><b>Deliver</b>: usability tests, feedback form, analytics after the release.</li></ul>
+<p>Result: fewer assumptions, a site that matches real tasks, and accessibility problems (mobile, languages, low bandwidth) found before launch.</p>
+</div></details>
+</div>
+<!-- PART 2 -->
+<div class="card">
+<h2>Part 2 · Discover: methods</h2>
+<p>During the research phase, the team collected the nine findings below. Methods: <span class="ktag">Interview</span><span class="ktag">Observation</span><span class="ktag">Conversation / Discussion</span><span class="ktag">Brainstorming</span><span class="ktag">Card sorting</span></p>
+<div class="q"><b class="n">Q1.</b> Classify each finding by the method that probably produced it.</div>
+<table class="t"><tr><th style="width:6%">#</th><th>Finding collected</th><th style="width:22%">Method</th></tr><tr><td><b>1</b></td><td>Sara, a L3 student, said she feels lost and a bit anxious every time she must find her exam timetable or results on the site.<br/><i style="font-size:12px;color:#6b7280">Hint: obtained through a direct exchange of feelings or opinions</i></td><td class="blank"></td></tr><tr><td><b>2</b></td><td>We saw Sara and others zooming and scrolling sideways on their phones because the menus are tiny and the layout is the desktop one.<br/><i style="font-size:12px;color:#6b7280">Hint: gathered by watching real user behaviour</i></td><td class="blank"></td></tr><tr><td><b>3</b></td><td>Administrative staff explained that most e-mails and visits are about the same five questions: registration deadlines, certificates, results, timetable and appeals.<br/><i style="font-size:12px;color:#6b7280">Hint: information reported by professionals during a guided exchange</i></td><td class="blank"></td></tr><tr><td><b>4</b></td><td>During a team session, one designer suggested a single "Student space" with notifications and a chatbot.<br/><i style="font-size:12px;color:#6b7280">Hint: emerged from a creative group idea session</i></td><td class="blank"></td></tr><tr><td><b>5</b></td><td>In an informal talk with a group of students, most said they want the timetable in one click, mostly use their phone, and read Arabic, French and English.<br/><i style="font-size:12px;color:#6b7280">Hint: opinions collected through an informal group talk</i></td><td class="blank"></td></tr><tr><td><b>6</b></td><td>Observation showed that Sara often leaves the site and asks in a Facebook group, because the site search returns nothing useful.<br/><i style="font-size:12px;color:#6b7280">Hint: derived from careful watching without direct questioning</i></td><td class="blank"></td></tr><tr><td><b>7</b></td><td>In a card sorting activity, Sara put "timetable", "exam schedule" and "results" in one group named "My studies", and "certificates", "registration" and "appeals" in another named "Administrative procedures".<br/><i style="font-size:12px;color:#6b7280">Hint: comes from a method used to organise and categorise concepts</i></td><td class="blank"></td></tr><tr><td><b>8</b></td><td>The team proposed a "deadline calendar with reminders", based on Sara missing the re-registration date last year.<br/><i style="font-size:12px;color:#6b7280">Hint: idea suggested internally by designers during creative exploration</i></td><td class="blank"></td></tr><tr><td><b>9</b></td><td>Teachers told us they want to publish course material and announcements in a few clicks, and that today it takes them several steps.<br/><i style="font-size:12px;color:#6b7280">Hint: result of exchanging information with domain experts</i></td><td class="blank"></td></tr></table>
+<div class="q"><b class="n">Q2.</b> Findings 1 and 6 describe the same problem. Explain why it is important to <b>combine</b> several methods.</div>
+<div class="q"><b class="n">Q3.</b> Which method would you use to: (a) understand what students feel and expect; (b) see where they get stuck on the current site; (c) find how they group the content; (d) gather many opinions quickly? Justify.</div>
+<div class="q"><b class="n">Q4.</b> Write a short <b>discovery plan</b>: who you meet (how many, which profiles), with which methods, and what you will produce.</div>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol">
+<h4>Q1 · Classification of the 9 findings</h4>
+<table class="t"><tr><th>#</th><th>Method</th><th>Justification</th></tr>
+<tr><td>1</td><td><b>Interview</b></td><td>Planned one-to-one questions about feelings and experience.</td></tr><tr><td>2</td><td><b>Observation</b></td><td>Behaviour seen in context; users would not necessarily mention it.</td></tr><tr><td>3</td><td><b>Interview</b></td><td>Prepared questions with stakeholders (staff are experts, not end users).</td></tr><tr><td>4</td><td><b>Brainstorming</b></td><td>Idea generation by the team, not user data.</td></tr><tr><td>5</td><td><b>Conversation / Discussion</b></td><td>Informal and open, several people at once.</td></tr><tr><td>6</td><td><b>Observation</b></td><td>No questions asked: the behaviour reveals the problem.</td></tr><tr><td>7</td><td><b>Card sorting</b></td><td>Users group cards and name the groups: basis for the information architecture.</td></tr><tr><td>8</td><td><b>Brainstorming</b></td><td>Internal creative idea inspired by a user problem.</td></tr><tr><td>9</td><td><b>Conversation / Discussion</b></td><td>Open exchange with teachers about their needs. An interview would also be accepted if justified.</td></tr></table>
+<p><b>Note:</b> findings 4 and 8 come from <b>brainstorming</b>, which produces ideas, not user data. They are not evidence about users: they must be checked with users later.</p>
+<h4>Q2 · Why combine methods</h4>
+<p>Each method shows a different side. Findings 1 and 6 are the same problem seen two ways: in the interview Sara says she is lost (what she <b>says</b>), in the observation we see she leaves the site and asks on Facebook (what she <b>does</b>). People forget, rationalise or do not notice their own behaviour, so combining methods confirms findings and reduces bias.</p>
+<h4>Q3 · Which method for which goal?</h4>
+<table class="t"><tr><th>Goal</th><th>Best method</th><th>Why</th></tr>
+<tr><td>(a) Understand what students feel and expect</td><td>Interview</td><td>Depth, one person at a time.</td></tr>
+<tr><td>(b) See where they get stuck on the current site</td><td>Observation</td><td>Real behaviour in context.</td></tr>
+<tr><td>(c) Find out how they group the content</td><td>Card sorting</td><td>Gives the structure and the labels users expect.</td></tr>
+<tr><td>(d) Gather many opinions quickly</td><td>Discussion / focus group (or questionnaire)</td><td>Quick and broad, less depth.</td></tr></table>
+<h4>Q4 · Plan (example)</h4>
+<ul><li><b>Who:</b> 6 to 8 students (L1 to M2, different specialities), 3 teachers, 2 administrative staff.</li><li><b>How:</b> 30-minute interviews, 5 observation sessions (task: find the exam timetable on a phone), 1 card sorting with 15 cards.</li><li><b>Output:</b> notes and quotes, a list of problems with their frequency.</li></ul>
+<p>Accept any plan that names users, methods, and what will be produced.</p>
+</div></details>
+</div>
+<!-- PART 3 -->
+<div class="card">
+<h2>Part 3 · Define (converging)</h2>
+<p>The team now turns the nine findings into a clear problem and into decisions.</p>
+<div class="q"><b class="n">Q1.</b> <b>Synthesis.</b> Group the findings into <b>three insights</b>, then write one <b>problem statement</b> of the form <i>« How might we… »</i> that names the user, the need and the context, without a solution.</div>
+<div class="q"><b class="n">Q2.</b> <b>Persona.</b> Create the persona of Sara from the findings.</div>
+<table class="t"><tr><td style="width:22%"><b>Name, age, study</b></td><td class="blank"></td></tr><tr><td><b>Context</b> (device, place, languages)</td><td class="blank"></td></tr><tr><td><b>Goals</b></td><td class="blank" style="height:46px"></td></tr><tr><td><b>Frustrations</b></td><td class="blank" style="height:46px"></td></tr><tr><td><b>Behaviours</b></td><td class="blank"></td></tr><tr><td><b>Quote</b></td><td class="blank"></td></tr></table>
+<div class="q"><b class="n">Q3.</b> <b>Priority matrix.</b> The team estimated impact and effort (1 = low, 5 = high). Rule: <b>high impact = 4 or 5</b>, <b>low effort = 1 or 2</b>. Fill the quadrant of each feature, place the letters in the matrix, then decide what goes in the first release.</div>
+<table class="t"><tr><th>#</th><th>Feature</th><th>Impact</th><th>Effort</th><th>Quadrant</th></tr><tr><td><b>A</b></td><td>Responsive mobile layout with readable menus</td><td>5</td><td>2</td><td class="blank"></td></tr><tr><td><b>B</b></td><td>Search bar that really finds timetable, results and forms</td><td>4</td><td>2</td><td class="blank"></td></tr><tr><td><b>C</b></td><td>Shortcuts on the home page: timetable, results, deadlines</td><td>5</td><td>1</td><td class="blank"></td></tr><tr><td><b>D</b></td><td>Deadline calendar with reminders</td><td>4</td><td>4</td><td class="blank"></td></tr><tr><td><b>E</b></td><td>Chatbot answering the five frequent questions</td><td>4</td><td>5</td><td class="blank"></td></tr><tr><td><b>F</b></td><td>Animated news carousel on the home page</td><td>2</td><td>1</td><td class="blank"></td></tr><tr><td><b>G</b></td><td>3D virtual tour of the campus</td><td>1</td><td>5</td><td class="blank"></td></tr><tr><td><b>H</b></td><td>Dark mode</td><td>2</td><td>4</td><td class="blank"></td></tr></table>
+<div class="mx"><div class="ax">IMPACT</div>
+<div class="qd"><b>Major projects (high impact, high effort)</b></div>
+<div class="qd"><b>Quick wins (high impact, low effort)</b></div>
+<div class="qd"><b>Avoid / later (low impact, high effort)</b></div>
+<div class="qd"><b>Fill-ins (low impact, low effort)</b></div>
+<div class="xl">EFFORT → (high on the left, low on the right)</div></div>
+<div class="q"><b class="n">Q4.</b> <b>Journey map.</b> Read the scenario, then fill the map for the five stages: 1 Need, 2 Search, 3 Navigate, 4 Act, 5 After. For each stage write what Sara <b>does</b>, what she <b>thinks</b>, how she <b>feels</b> (😀 😐 😟 😡), and the <b>pain points</b>. Mark the <b>lowest emotional point</b>. The opportunities come next.</div>
+<div class="box" style="margin:8px 0"><b>Scenario.</b> It is Wednesday evening, a week after the last exam. Sara, on the bus home, wants to know her results. She opens the university website on her phone, which has a small screen and a limited data pack. She types « results » in the search bar and nothing useful appears. She zooms in to read the tiny menu and tries « Students », then « Faculty », then « Announcements », without success. Annoyed, she gives up and asks in her class Facebook group. A classmate sends her the link to a PDF. She downloads it, but the file shows no date and she is not sure it is the latest version. The next day she checks the site again: she has received no notification and still wonders whether anything changed. She decides she will rely on her friends next time.</div>
+<table class="t jm"><tr><th></th><th>1 Need</th><th>2 Search</th><th>3 Navigate</th><th>4 Act</th><th>5 After</th></tr><tr><td>Actions</td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td></tr><tr><td>Thoughts</td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td></tr><tr><td>Emotion</td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td></tr><tr><td>Pain points</td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td><td class="blank" style="height:46px"></td></tr></table>
+<div class="q"><b class="n">Q5.</b> <b>Opportunities.</b> From your pain points, propose at least <b>four design opportunities</b> for the new site. For each: the pain point it solves, the stage, the idea, and whether it is a quick win or a bigger project (use your matrix).</div>
+<table class="t"><tr><th style="width:6%">#</th><th>Pain point solved</th><th style="width:12%">Stage</th><th>Design idea</th><th style="width:16%">Quick win / project</th></tr><tr><td><b>1</b></td><td class="blank" style="height:40px"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>2</b></td><td class="blank" style="height:40px"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>3</b></td><td class="blank" style="height:40px"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><b>4</b></td><td class="blank" style="height:40px"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+<div class="q"><b class="n">Q6.</b> <b>Information architecture.</b> Organise the 15 cards below into a <b>site map</b>. Rules: <b>4 to 7</b> top-level items, at most <b>3 levels</b>, every card used <b>once</b>, and group names written in the <b>users' words</b> (not the words of the administration).</div>
+<ul class="chk"><li>☐ Timetable</li><li>☐ Exam schedule</li><li>☐ Results</li><li>☐ Certificate request</li><li>☐ Registration / re-registration</li><li>☐ Appeals (recours)</li><li>☐ Course material</li><li>☐ Announcements</li><li>☐ Departments</li><li>☐ Research labs</li><li>☐ Library</li><li>☐ Deadline calendar</li><li>☐ International / Erasmus</li><li>☐ Contact</li><li>☐ Language (AR / FR / EN)</li></ul>
+<p style="font-size:13px;margin:10px 0 2px"><b>a.</b> One line per top-level menu item. Fill only the lines you need (4 to 7), and write the cards of each group in the right column.</p>
+<table class="t"><tr><th style="width:6%">#</th><th style="width:32%">Top-level menu item (users' words)</th><th>Cards placed in this group</th></tr><tr><td><b>1</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>2</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>3</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>4</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>5</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>6</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr><tr><td><b>7</b></td><td class="blank" style="height:38px"></td><td class="blank"></td></tr></table>
+<p style="font-size:13px;margin:10px 0 2px"><b>b.</b> Three decisions to justify.</p>
+<table class="t"><tr><th style="width:44%">Question</th><th>Your answer</th></tr><tr><td>Home page: which 3 or 4 shortcuts do you show first? Why those?</td><td class="blank" style="height:40px"></td></tr><tr><td>Language (AR / FR / EN): where do you put it, and why?</td><td class="blank" style="height:40px"></td></tr><tr><td>Which card was the hardest to place? Explain your choice.</td><td class="blank" style="height:40px"></td></tr></table>
+
+<details class="sol-d"><summary>Teacher's solution</summary><div class="sol">
+<h4>Q1 · Insights and problem statement (example)</h4>
+<ul>
+<li><b>Insight 1.</b> Students cannot find basic information (timetable, results) quickly, they leave the site. <i>(findings 1, 5, 6)</i></li>
+<li><b>Insight 2.</b> Most visits come from five repeated questions and mobile use is the norm. <i>(findings 2, 3, 5)</i></li>
+<li><b>Insight 3.</b> Content is organised by the administration, not by what students do. <i>(findings 7, 9)</i></li></ul>
+<p><b>Problem statement:</b> <i>How might we help a student find any piece of academic or administrative information in one or two clicks on a phone?</i> A good statement names the user, the need and the context, without naming a solution.</p>
+<h4>Q2 · Persona (example)</h4>
+<div class="kc"><h4>Sara Benali · 21, L3 ISIL student</h4>
+<p><b>Context:</b> 1 hour commute, mainly phone, limited data pack, reads Arabic, French and English.</p>
+<p><b>Goals:</b> know her timetable and results at once; never miss a deadline; request documents without queueing.</p>
+<p><b>Frustrations:</b> search that finds nothing, outdated PDFs, tiny menus, mixed languages, asks on Facebook.</p>
+<p><b>Behaviours:</b> checks the site daily before exams, short sessions, abandons after two failed attempts.</p>
+<p><b>Quote:</b> « I just want my timetable, why do I need ten clicks? »</p></div>
+<p>Check: the persona is <b>based on the findings</b> (not invented traits), specific, and useful for decisions. Avoid generic goals like « wants a good site ».</p>
+<h4>Q3 · Priority matrix</h4>
+<p>Rule: high impact = 4 or 5; low effort = 1 or 2.</p>
+<table class="t"><tr><th>#</th><th>Feature</th><th>Impact</th><th>Effort</th><th>Quadrant</th></tr><tr><td><b>A</b></td><td>Responsive mobile layout with readable menus</td><td>5</td><td>2</td><td>Quick win</td></tr><tr><td><b>B</b></td><td>Search bar that really finds timetable, results and forms</td><td>4</td><td>2</td><td>Quick win</td></tr><tr><td><b>C</b></td><td>Shortcuts on the home page: timetable, results, deadlines</td><td>5</td><td>1</td><td>Quick win</td></tr><tr><td><b>D</b></td><td>Deadline calendar with reminders</td><td>4</td><td>4</td><td>Major project</td></tr><tr><td><b>E</b></td><td>Chatbot answering the five frequent questions</td><td>4</td><td>5</td><td>Major project</td></tr><tr><td><b>F</b></td><td>Animated news carousel on the home page</td><td>2</td><td>1</td><td>Fill-in</td></tr><tr><td><b>G</b></td><td>3D virtual tour of the campus</td><td>1</td><td>5</td><td>Avoid / later</td></tr><tr><td><b>H</b></td><td>Dark mode</td><td>2</td><td>4</td><td>Avoid / later</td></tr></table>
+<div class="mx"><div class="ax">IMPACT</div>
+<div class="qd"><b>Major projects (high impact, high effort)</b><div>D. Deadline calendar with reminders</div><div>E. Chatbot answering the five frequent questions</div></div>
+<div class="qd"><b>Quick wins (high impact, low effort)</b><div>A. Responsive mobile layout with readable menus</div><div>B. Search bar that really finds timetable, results and forms</div><div>C. Shortcuts on the home page: timetable, results, deadlines</div></div>
+<div class="qd"><b>Avoid / later (low impact, high effort)</b><div>G. 3D virtual tour of the campus</div><div>H. Dark mode</div></div>
+<div class="qd"><b>Fill-ins (low impact, low effort)</b><div>F. Animated news carousel on the home page</div></div>
+<div class="xl">EFFORT → (high on the left, low on the right)</div></div>
+<p><b>Decision:</b> first release = A, B, C (quick wins). Plan D and E for later. F only if time remains. Drop or postpone G and H. Accept other reasoned choices, but the student must justify them with the persona.</p>
+<h4>Q4 · Journey map (from the scenario)</h4>
+<table class="t jm"><tr><th></th><th>1 Need</th><th>2 Search</th><th>3 Navigate</th><th>4 Act</th><th>5 After</th></tr>
+<tr><td>Actions</td><td>On the bus, wants her results a week after the exam</td><td>Opens the site on her phone, types "results" in the search bar</td><td>Zooms in, tries "Students", then "Faculty", then "Announcements", without success</td><td>Gives up on the site, asks in the class Facebook group, receives a PDF link and downloads it</td><td>Checks the site again the next day</td></tr>
+<tr><td>Thoughts</td><td>"It should be quick."</td><td>"Why is nothing found?"</td><td>"Where is it? I am wasting my data."</td><td>"Is this the latest version?"</td><td>"I will rely on my friends next time."</td></tr>
+<tr><td>Emotion</td><td>😐 neutral</td><td>😟 worried</td><td>😡 frustrated (<b>lowest point</b>)</td><td>😐 relieved but unsure</td><td>😟 distrust</td></tr>
+<tr><td>Pain points</td><td>Nothing tells her the results are out: she must check the site herself</td><td>Search returns nothing useful</td><td>Tiny menus (desktop layout on a phone), unclear labels, no shortcut to the results, data pack used for nothing</td><td>Information only through friends; the PDF has no date or version</td><td>No alert and no "last updated" date, so she cannot tell whether anything changed</td></tr></table>
+<p>Check: every cell comes from the scenario text, the emotion line has a visible low point, and the pain points are specific.</p>
+<h4>Q5 · Opportunities (example)</h4>
+<table class="t"><tr><th>#</th><th>Pain point solved</th><th>Stage</th><th>Design idea</th><th>Type</th></tr>
+<tr><td>1</td><td>Nothing tells her the results are out</td><td>1</td><td>Result notification (push or e-mail) from the student space</td><td>Major project (needs student accounts; not in the matrix)</td></tr>
+<tr><td>2</td><td>Search returns nothing useful</td><td>2</td><td>Working search with suggestions ("results", "timetable")</td><td>Quick win (B)</td></tr>
+<tr><td>3</td><td>Tiny menus, hidden item</td><td>3</td><td>Readable responsive mobile menu</td><td>Quick win (A)</td></tr>
+<tr><td>4</td><td>No result shortcut</td><td>3</td><td>Home shortcuts: Timetable, Results, Deadlines</td><td>Quick win (C)</td></tr>
+<tr><td>5</td><td>PDF has no date or version</td><td>4</td><td>Show date, version and "last updated" on every document</td><td>Quick win</td></tr>
+<tr><td>6</td><td>No alert about what comes next</td><td>5</td><td>Deadline calendar with reminders</td><td>Major project (D)</td></tr></table>
+<p>Check: each opportunity <b>answers a named pain point</b> (not a random feature), is concrete, and is linked to the priority matrix. Accept any four valid ideas.</p>
+<h4>Q6 · Information architecture (example)</h4>
+<p><b>a. Site map.</b> Four top-level items are enough here: 14 cards are placed, the 15th (Language) is not a page.</p>
+<table class="t"><tr><th style="width:6%">#</th><th style="width:32%">Top-level menu item</th><th>Cards placed in this group</th></tr><tr><td><b>1</b></td><td><b>My studies</b></td><td>Timetable · Exam schedule · Results · Course material</td></tr><tr><td><b>2</b></td><td><b>Procedures</b></td><td>Registration / re-registration · Certificate request · Appeals (recours) · Deadline calendar</td></tr><tr><td><b>3</b></td><td><b>University</b></td><td>Departments · Research labs · Library · International / Erasmus</td></tr><tr><td><b>4</b></td><td><b>News &amp; contact</b></td><td>Announcements · Contact</td></tr></table>
+<div class="tree"><ul><li><b>Home</b> (shortcuts: timetable, results, deadlines, search)
+<ul><li><b>My studies</b><ul><li>Timetable</li><li>Exam schedule</li><li>Results</li><li>Course material</li></ul></li>
+<li><b>Procedures</b><ul><li>Registration / re-registration</li><li>Certificate request</li><li>Appeals (recours)</li><li>Deadline calendar</li></ul></li>
+<li><b>University</b><ul><li>Departments</li><li>Research labs</li><li>Library</li><li>International / Erasmus</li></ul></li>
+<li><b>News &amp; contact</b><ul><li>Announcements</li><li>Contact</li></ul></li></ul></li></ul></div>
+<p><b>b. The three decisions.</b></p>
+<table class="t"><tr><th style="width:44%">Question</th><th>Expected answer</th></tr><tr><td>Home page: which 3 or 4 shortcuts?</td><td><b>Timetable, Results, Deadlines</b> (plus the search box). They match the persona's frequent tasks and finding 3 (the five most frequent questions). This is feature C, a quick win.</td></tr><tr><td>Language (AR / FR / EN): where?</td><td>In the <b>header</b>, visible on every page: it is a <b>global control</b>, not a page, and the students read three languages (finding 5). Putting it in a menu or only on the home page is wrong.</td></tr><tr><td>Hardest card?</td><td>Usually <b>Deadline calendar</b> (studies or procedures?) or <b>Course material</b> (studies or university?). Accept either group when the choice is justified by the user's task, not by the administration's structure.</td></tr></table>
+<p>Check: 4 to 7 top-level items (Miller), at most 3 levels (3-click rule), each card used once, labels in the users' words, and groups consistent with the card sorting of Part 2 (finding 7: "My studies" and "Administrative procedures").</p>
+<h4 style="margin:10px 0 4px">Marking guide (on 10)</h4>
+<table class="t"><tr><th>Criterion</th><th>Points</th></tr>
+<tr><td>Part 1: phases, divergence/convergence, activities (8 of 12 right)</td><td>3</td></tr>
+<tr><td>Part 2: methods (7 of 9 right) and justification</td><td>2</td></tr>
+<tr><td>Part 3: insights/statement and persona based on the findings</td><td>2</td></tr>
+<tr><td>Priority matrix placed and justified</td><td>1</td></tr>
+<tr><td>Journey map and information architecture coherent with the persona</td><td>2</td></tr></table>
+<p><b>Common mistakes:</b> confusing a solution with a problem statement · inventing a persona unrelated to the findings · treating brainstorming ideas as user evidence · putting every feature in « high impact » · a journey map with no emotions · a menu with 15 top-level items · calling Discover « convergent ».</p>
+</div></details>
+</div>
+
+
+
+
+
+<script>/* Answer fields for the tutorials: students type their answers directly in the empty
+   cells of the tables and in a box under each question. Saved in the browser only.
+   Created by Yousra Izountar. */
+(function () {
+  'use strict';
+  var KEY = 'hci-td3';
+  var A = {};
+  try { A = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  var tm;
+  function save() { clearTimeout(tm); tm = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} }, 250); }
+  function grow(t) { t.style.height = 'auto'; if (t.scrollHeight) t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function inSolution(n) { return !!(n.closest && n.closest('.locked, .sol, .solution, [data-sol]')); }
+
+  var css = '' +
+    '.ta-ans{display:block;width:100%;border:0;background:transparent;resize:none;overflow:hidden;font:inherit;color:#1e3a8a;padding:3px 4px;margin:0;min-height:30px;line-height:1.4}' +
+    'td.blank .ta-ans:focus,.ta-box .ta-ans:focus{outline:2px solid #2563eb;outline-offset:-2px;background:#eff6ff}' +
+    '.ta-box{margin:4px 0 12px}.ta-box label{display:block;font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}' +
+    '.ta-box .ta-ans{border:1.5px solid #93c5fd;border-radius:8px;background:#fff;min-height:64px;padding:8px 10px;font-size:14px}' +
+    '.ta-note{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;padding:7px 12px;margin:0 0 12px;font-size:13px;color:#065f46}' +
+    '@media print{.ta-ans{overflow:visible;border:0;resize:none}.ta-box .ta-ans{border:1px solid #94a3b8}.ta-note{display:none}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function mk(id, label) {
+    var t = document.createElement('textarea'); t.className = 'ta-ans'; t.rows = 1; t.value = A[id] || '';
+    t.setAttribute('aria-label', label); t.spellcheck = false;
+    t.addEventListener('input', function () { A[id] = t.value; if (!t.value) delete A[id]; grow(t); save(); });
+    return t;
+  }
+
+  function init() {
+    var all = [];
+    /* 1. empty table cells */
+    Array.prototype.forEach.call(document.querySelectorAll('td.blank'), function (td, i) {
+      if (inSolution(td)) return;
+      var row = td.parentNode, col = Array.prototype.indexOf.call(row.children, td) + 1;
+      var t = mk('b' + i, 'Your answer, row ' + (row.rowIndex + 1) + ', column ' + col);
+      td.appendChild(t); all.push(t);
+    });
+    /* 1b. tables without the 'blank' class (Tuto 2): empty cells become fillable, "[ ] Yes [ ] No" becomes real choices */
+    var ei = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('table.t'), function (tb) {
+      if (inSolution(tb) || tb.querySelector('td.blank')) return;
+      Array.prototype.forEach.call(tb.querySelectorAll('td'), function (td) {
+        if (td.querySelector('textarea,input')) return;
+        var txt = td.textContent.replace(/\u00a0/g, ' ').trim(), i = ei++;
+        if (!txt && !td.children.length) {
+          var t = mk('e' + i, 'Your answer'); td.appendChild(t); all.push(t);
+        } else if (/\u2610\s*Yes\s*\u2610\s*No/.test(txt)) {
+          var name = 'yn' + i; td.innerHTML = '';
+          ['Yes', 'No'].forEach(function (v) {
+            var l = document.createElement('label'); l.style.cssText = 'margin-right:8px;white-space:nowrap;cursor:pointer';
+            var r = document.createElement('input'); r.type = 'radio'; r.name = name; r.value = v; r.checked = A[name] === v;
+            r.addEventListener('change', function () { A[name] = v; save(); });
+            l.appendChild(r); l.appendChild(document.createTextNode(' ' + v)); td.appendChild(l);
+          });
+        }
+      });
+    });
+    /* 2. a box under each question that has no table to fill in */
+    Array.prototype.forEach.call(document.querySelectorAll('.q'), function (q, i) {
+      if (inSolution(q)) return;
+      var n = q.nextElementSibling, hasTable = false;
+      while (n && !n.matches('.q, .locked, .sit, h2, h3')) {
+        if (n.querySelector && (n.querySelector('td.blank') || n.matches('table'))) { hasTable = true; break; }
+        if (n.matches('p') && /Solution/i.test(n.textContent)) break;
+        n = n.nextElementSibling;
+      }
+      if (hasTable) return;
+      var lab = (q.querySelector('.n') || {}).textContent || ('Q' + (i + 1));
+      var box = document.createElement('div'); box.className = 'ta-box';
+      var id = 'q' + i, l = document.createElement('label'); l.textContent = 'Your answer to ' + lab.replace(/\.$/, ''); l.setAttribute('for', 'ta-' + id);
+      var t = mk(id, l.textContent); t.id = 'ta-' + id;
+      box.appendChild(l); box.appendChild(t); q.parentNode.insertBefore(box, q.nextSibling); all.push(t);
+    });
+    if (!all.length) return;
+    /* 3. one-line hint under the title */
+    var tb = document.querySelector('.title-block');
+    if (tb) {
+      var note = document.createElement('div'); note.className = 'ta-note';
+      note.innerHTML = '&#9997;&#65039; <b>Write your answers here.</b> Type in the empty cells and answer boxes. They are saved in this browser only.';
+      tb.parentNode.insertBefore(note, tb.nextSibling);
+    }
+    all.forEach(grow);
+    window.addEventListener('resize', function () { all.forEach(grow); });
+    window.addEventListener('beforeprint', function () { all.forEach(grow); });
+    document.addEventListener('toggle', function () { all.forEach(grow); }, true);
+    window.addEventListener('load', function () { all.forEach(grow); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script><script>(function(){
+var C=[].slice.call(document.querySelectorAll('.card')),K='hci-tdat'+document.title,at=0;try{at=+localStorage.getItem(K)||0}catch(e){}
+function name(c){var h=c.querySelector('h2');return h?h.textContent.replace(/^[^A-Za-z0-9]+/,'').replace(/\s*·.*/,'').trim().slice(0,30):'Part'}
+var st=document.createElement('div');st.id='st';C.forEach(function(c,i){var b=document.createElement('button');b.textContent=name(c);b.onclick=function(){go(i)};st.appendChild(b)});C[0].parentNode.insertBefore(st,C[0]);
+var nv=document.createElement('div');nv.className='nv';nv.innerHTML='<button id="p">Previous</button><button class="go" id="n">Next part</button>';C[C.length-1].after(nv);
+function go(i,q){at=Math.max(0,Math.min(C.length-1,i));C.forEach(function(c,j){c.classList.toggle('on',j===at);st.children[j].classList.toggle('on',j===at)});document.getElementById('p').style.display=at?'':'none';document.getElementById('n').style.display=at<C.length-1?'':'none';try{localStorage.setItem(K,at)}catch(e){}dispatchEvent(new Event('resize'));if(!q)parent.postMessage({top:1},'*');h()}
+document.getElementById('p').onclick=function(){go(at-1)};document.getElementById('n').onclick=function(){go(at+1)};
+[].forEach.call(document.querySelectorAll('.sol'),function(s){var H=[];
+ [].forEach.call(s.querySelectorAll('table.t tr'),function(r){var d=[].slice.call(r.children).filter(function(x){return x.tagName==='TD'});if(d.length<2)return;d.slice(d.length>2&&d[0].textContent.trim().length<4?2:1).forEach(function(x){H.push(x)})});
+ [].forEach.call(s.querySelectorAll('.kc'),function(k){[].slice.call(k.children).slice(1).forEach(function(x){if(x.tagName!=='TABLE')H.push(x)})});
+ if(!H.length)return;H.forEach(function(x){x.classList.add('hid');x.addEventListener('click',function(){x.classList.remove('hid');h()})});
+ var t=document.createElement('p');t.className='hint';t.innerHTML='Say your answer, then tap a yellow zone to check it. <button>Show everything</button>';t.querySelector('button').onclick=function(){H.forEach(function(x){x.classList.remove('hid')});t.remove();h()};s.insertBefore(t,s.firstChild)});
+function h(){parent.postMessage({tdh:Math.ceil(document.body.getBoundingClientRect().height)+24},'*')}
+new ResizeObserver(h).observe(document.body);addEventListener('load',h);document.addEventListener('toggle',h,true);go(at,1)})()</script></body></html>

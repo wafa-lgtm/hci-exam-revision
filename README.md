@@ -7,7 +7,7 @@ Interactive revision site for the Human-Computer Interaction module (L3 ISIL).
 - **The house:** six floors, one per lecture, with 78 short lessons
 - **Games:** sorting boards, a memory walk for the 8 criteria of Bastien and Scapin, confusing pairs, quizzes
 - **Memory cards** that come back at spaced intervals
-- **TDs:** the exercises and the teacher's solutions, encrypted; they open with the code given in class
+- **TDs:** all six, with the teacher's solutions, uncovered step by step
 - **Mock exams:** eight types, each marked out of 20
 
 Progress is saved in your browser only.
