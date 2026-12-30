@@ -256,7 +256,7 @@ function route(){clearInterval(tick);
   const on=td?'td':/^sol/.test(h)?'sol':/^l[1-6]/.test(h)||/^rooms/.test(h)?'home':/^(quiz|drill|sort|walk|pairs)/.test(h)?'games':h;
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.hash.slice(1)===on));top()}
 addEventListener('hashchange',route);
-addEventListener('message',e=>{const f=$('#f');if(f&&e.source===f.contentWindow&&e.data){if(+e.data.tdh)f.style.height=+e.data.tdh+'px';if(e.data.top)f.scrollIntoView()}});
+addEventListener('message',e=>{const f=$('#f');if(f&&e.source===f.contentWindow&&e.data){if(+e.data.tdh)f.style.height=+e.data.tdh+30+'px';if(e.data.top)f.scrollIntoView()}});
 addTD(TDQ);
 route();
 }
