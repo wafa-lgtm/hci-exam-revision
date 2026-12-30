@@ -50,3 +50,5 @@ label.ck{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer
 .score{font:600 76px/1 Fredoka,sans-serif;color:var(--main)}
 img{max-width:100%;height:auto;border-radius:14px}
 @media(max-width:780px){.top{grid-template-columns:minmax(0,1fr);gap:22px}.floor{grid-template-columns:34px minmax(0,1fr) 92px;padding:9px 12px}.floor svg{height:48px}.band{grid-template-columns:minmax(0,1fr)}.band svg{display:none}th,td{padding:8px}.match{gap:10px}.match button{padding:8px 10px;font-size:16px}.steps span{font-size:14px}.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.boxes button{min-height:104px}}
+
+iframe{width:100%;border:0;display:block;min-height:70vh;background:#fbf7ef;border-radius:18px}
